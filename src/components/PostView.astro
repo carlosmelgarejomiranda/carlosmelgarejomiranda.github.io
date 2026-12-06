@@ -24,7 +24,7 @@ const image = post.data.image;
       <h1 class="display">{post.data.title}</h1>
       <p class="stand">{post.data.description}</p>
       <div class="byline">
-        <img src="/img/carlos-navy.jpg" width="96" height="96" alt="" />
+        <img src="/img/carlos-avatar.jpg" width="96" height="96" alt="" />
         <div>
           <p class="by">{L.by} <a href={`${L.home}#contacto`}>{SITE.name}</a></p>
           <p class="meta"><time datetime={post.data.date.toISOString().slice(0, 10)}>{fmtDate(post.data.date, lang)}</time> · {readingMinutes(post.body)} {L.minutes}</p>

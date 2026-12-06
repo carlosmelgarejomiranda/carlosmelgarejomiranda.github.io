@@ -63,18 +63,21 @@ const counts = Object.fromEntries(TOPICS.map((tp) => [tp, posts.filter((p) => p.
   </section>
 
   <section id="contacto" class="author" aria-labelledby="author-title">
-    <div class="wrap author-in">
-      <div class="author-photo">
-        <img src="/img/carlos-navy.jpg" width="800" height="800" alt={lang === 'es' ? 'Carlos Melgarejo' : 'Carlos Melgarejo'} loading="lazy" />
-      </div>
+    <div class="author-in">
+      <figure class="author-photo">
+        <picture>
+          <source type="image/webp" srcset="/img/carlos-retrato-800.webp 800w, /img/carlos-retrato-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 40vw" />
+          <img src="/img/carlos-retrato-1200.jpg" width="1200" height="1500" alt="Carlos Melgarejo" decoding="async" />
+        </picture>
+      </figure>
       <div class="author-copy">
-        <span class="label light">{L.aboutTitle}</span>
         <h2 id="author-title" class="display">{SITE.name}</h2>
+        <p class="author-lead display">{L.aboutLead}</p>
         {L.about.map((para) => <p>{para}</p>)}
         <div class="author-actions">
-          <a class="btn light" href={SITE.cv[lang]}>{L.seeCv}<Icon name="arrow" /></a>
+          <a class="btn light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Escribirme' : 'Email me'}</a>
           <a class="btn line-light" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
-          <a class="btn line-light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Escribirme' : 'Email me'}</a>
+          <a class="go light" href={SITE.cv[lang]}>{L.seeCv}<Icon name="arrow" /></a>
         </div>
       </div>
     </div>
@@ -114,13 +117,19 @@ const counts = Object.fromEntries(TOPICS.map((tp) => [tp, posts.filter((p) => p.
   .tp { font-size: 24px; line-height: 1.15; transition: color 160ms var(--ease-out); }
   @media (hover: hover) and (pointer: fine) { .topics a:hover .tp { color: var(--accent); } }
 
-  .author { background: var(--navy); color: #fff; }
-  .author-in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
-  .author-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .label.light { color: #9fb6ff; }
-  .author h2 { font-size: clamp(36px, 4.4vw, 60px); margin: 12px 0 20px; }
-  .author p { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: #dfe4f2; max-width: 58ch; margin: 0 0 16px; }
-  .author-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .author { background: var(--navy); color: #fff; overflow: hidden; }
+  .author-in { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: stretch; }
+  .author-photo { margin: 0; position: relative; min-height: 100%; background: #2a2f3a; }
+  .author-photo picture { display: block; position: absolute; inset: 0; }
+  .author-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .author-photo { min-height: clamp(560px, 52vw, 820px); }
+  .author-copy { align-self: center; max-width: 760px; padding: clamp(48px, 7vw, 104px) var(--gutter) clamp(48px, 7vw, 104px) clamp(40px, 6vw, 96px); }
+  .author h2 { font-size: clamp(44px, 5.6vw, 80px); margin: 0 0 clamp(20px, 2.4vw, 32px); }
+  .author-lead { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.22; font-weight: 500; letter-spacing: -0.012em; color: #fff; max-width: 26ch; margin: 0 0 clamp(22px, 2.6vw, 32px); padding-top: 22px; border-top: 1px solid rgba(255,255,255,.22); }
+  .author p:not(.author-lead) { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: #d3d9ea; max-width: 58ch; margin: 0 0 16px; }
+  .author-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; }
+  .go.light { color: #fff; border-color: rgba(255,255,255,.6); }
+  @media (hover: hover) and (pointer: fine) { .go.light:hover { color: #b9c8ff; border-color: #b9c8ff; } }
 
   @media (max-width: 1000px) {
     .topics ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -130,7 +139,8 @@ const counts = Object.fromEntries(TOPICS.map((tp) => [tp, posts.filter((p) => p.
     .cover-photo { aspect-ratio: 3 / 2; }
     .more-grid { grid-template-columns: 1fr; }
     .author-in { grid-template-columns: 1fr; }
-    .author-photo { max-width: 360px; }
+    .author-photo { min-height: 0; aspect-ratio: 4 / 4.4; }
+    .author-copy { padding: 40px var(--gutter) 56px; }
   }
   @media (max-width: 560px) {
     .topics ul { grid-template-columns: 1fr 1fr; }

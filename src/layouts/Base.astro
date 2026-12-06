@@ -12,7 +12,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
 }
-const { lang, title, description, altHref, image = '/img/carlos-navy.jpg', type = 'website' } = Astro.props;
+const { lang, title, description, altHref, image = '/img/carlos-retrato-1200.jpg', type = 'website' } = Astro.props;
 const L = t[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === SITE.name ? `${SITE.name} — ${L.tagline}` : `${title} — ${SITE.name}`;
