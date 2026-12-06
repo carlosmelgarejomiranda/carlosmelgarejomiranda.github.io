@@ -1,0 +1,33 @@
+---
+import { t, postUrl, fmtDate, img, type Post } from '../site';
+interface Props { post: Post; size?: 'md' | 'sm'; headingLevel?: 'h2' | 'h3' }
+const { post, size = 'md', headingLevel = 'h3' } = Astro.props;
+const L = t[post.data.lang];
+const H = headingLevel;
+---
+<article class:list={['teaser', size]}>
+  <a href={postUrl(post)} class="t-link">
+    {post.data.image && (
+      <div class="photo t-photo">
+        <img src={img(post.data.image.src, size === 'md' ? 900 : 600)} srcset={`${img(post.data.image.src, 600)} 600w, ${img(post.data.image.src, 1200)} 1200w`} sizes="(max-width: 760px) 100vw, 50vw" alt={post.data.image.alt} width="1200" height="800" loading="lazy" decoding="async" />
+      </div>
+    )}
+    <span class="label">{L.topicNames[post.data.topic]}</span>
+    <H class="display t-title">{post.data.title}</H>
+    <p class="t-stand">{post.data.description}</p>
+    <span class="meta">{fmtDate(post.data.date, post.data.lang)}</span>
+  </a>
+</article>
+
+<style>
+  .t-link { display: grid; gap: 10px; text-decoration: none; }
+  .t-photo { aspect-ratio: 3 / 2; margin-bottom: 8px; }
+  .t-title { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
+  .sm .t-title { font-size: clamp(22px, 1.9vw, 27px); }
+  .t-stand { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--ink-2); }
+  .sm .t-stand { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (hover: hover) and (pointer: fine) {
+    .t-link:hover .t-title { color: var(--accent); }
+  }
+  .t-title { transition: color 160ms var(--ease-out); }
+</style>

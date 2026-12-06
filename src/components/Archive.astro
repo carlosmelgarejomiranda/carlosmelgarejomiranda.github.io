@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Teaser from './Teaser.astro';
+import Subscribe from './Subscribe.astro';
+import { t, TOPICS, getPosts, type Lang } from '../site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = t[lang];
+const posts = await getPosts(lang);
+const used = TOPICS.filter((tp) => posts.some((p) => p.data.topic === tp));
+---
+<Base lang={lang} title={L.archiveTitle} description={L.archiveText} altHref={t[L.other].archive}>
+  <section class="wrap arch" aria-labelledby="arch-title" data-archive>
+    <header>
+      <h1 id="arch-title" class="display">{L.archiveTitle}</h1>
+      <p>{L.archiveText}</p>
+    </header>
+    {used.length > 1 && (
+      <div class="filters" role="group" aria-label={L.topicsTitle}>
+        <button type="button" aria-pressed="true" data-filter="all">{L.all}</button>
+        {used.map((tp) => <button type="button" aria-pressed="false" data-filter={tp}>{L.topicNames[tp]}</button>)}
+      </div>
+    )}
+    {posts.length ? (
+      <div class="grid">
+        {posts.map((p) => <div data-topic={p.data.topic}><Teaser post={p} headingLevel="h2" /></div>)}
+      </div>
+    ) : <p class="none">{L.empty}</p>}
+    <p class="none" hidden data-empty>{L.empty}</p>
+  </section>
+  <Subscribe lang={lang} id="sub-arch" />
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-archive]');
+  if (root) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = root.querySelectorAll<HTMLElement>('.grid > [data-topic]');
+    const empty = root.querySelector<HTMLElement>('[data-empty]');
+    const apply = (f: string) => {
+      let shown = 0;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+      items.forEach((i) => { const on = f === 'all' || i.dataset.topic === f; i.hidden = !on; if (on) shown++; });
+      if (empty) empty.hidden = shown > 0;
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => { apply(b.dataset.filter!); history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : `#${b.dataset.filter}`); }));
+    const h = location.hash.slice(1);
+    if (h && [...buttons].some((b) => b.dataset.filter === h)) apply(h);
+  }
+</script>
+
+<style>
+  .arch { padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 104px); }
+  header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; border-bottom: 2px solid var(--ink); padding-bottom: 28px; }
+  h1 { font-size: clamp(48px, 7vw, 96px); }
+  header p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 40px; }
+  .filters button {
+    min-height: 40px; padding: 0 16px; border: 1px solid var(--rule); background: #fff; color: var(--ink);
+    font-weight: 550; font-size: 15px; cursor: pointer; border-radius: 999px; touch-action: manipulation;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .filters button[aria-pressed='false']:hover { border-color: var(--ink); } }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(24px, 3vw, 40px); }
+  .none { color: var(--ink-2); }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 680px) {
+    header { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; gap: 44px; }
+  }
+</style>
