@@ -1,7 +1,7 @@
 ---
 title: "Once días sin Jensen Huang: lo que la crisis de NVIDIA le enseña a cualquier directorio"
-description: "La empresa más valiosa de la IA se quedó sin su fundador, perdió un tercio de su valor en bolsa y lo volvió a nombrar en menos de dos semanas. No es un chisme de Silicon Valley: es un caso de manual sobre riesgo de persona clave."
-consequence: "Si tu empresa no sobrevive una semana sin su fundador, no tenés un plan de sucesión: tenés un riesgo sin cubrir."
+description: "NVIDIA se quedó sin su fundador, perdió un tercio de su valor en bolsa y lo volvió a nombrar en menos de dos semanas. Lo que pasó en esos once días le sirve a cualquier empresa que dependa de una sola persona."
+consequence: "Si tu empresa no aguanta una semana sin su fundador, el plan de sucesión todavía está pendiente."
 date: 2026-12-05T12:00:00
 topic: ia
 lang: es
@@ -44,36 +44,34 @@ sources:
 
 ## Lo que pasó
 
-El 12 de noviembre, NVIDIA anunció en un comunicado de una página que Jensen Huang, su fundador y la cara de la revolución de la IA, renunciaba como CEO y director **con efecto inmediato**. El comunicado no daba motivos. La prensa sí: días antes, Huang había admitido relaciones extramatrimoniales, y luego el New York Times vinculó a una de esas personas con la inteligencia china.
+El 12 de noviembre NVIDIA publicó un comunicado de una página: Jensen Huang, fundador de la empresa y la cara más conocida del negocio de la IA, dejaba de ser CEO y director con efecto inmediato. No daba motivos. Los dio la prensa: días antes, Huang había admitido relaciones extramatrimoniales, y después el New York Times vinculó a una de esas personas con la inteligencia china.
 
-La acción cayó cerca de un 33% entre esa admisión y el 23 de noviembre, según CNBC. Ese día, el directorio votó **por unanimidad** devolverle el cargo. En el comunicado dijo que había recibido opiniones de «los niveles más altos» del gobierno de Estados Unidos y que su regreso no suponía un riesgo para la seguridad nacional. El presidente Trump dijo después que su intervención fue «muy importante». La acción cerró ese día con una suba del 31%.
+Según CNBC, entre esa admisión y el 23 de noviembre la acción cayó cerca de un 33%. El 23, el directorio votó por unanimidad devolverle el cargo. En su comunicado contó que había escuchado a «los niveles más altos» del gobierno de Estados Unidos y que el regreso de Huang no suponía un riesgo para la seguridad nacional. Trump dijo después que su intervención había sido «muy importante». Ese día la acción subió un 31%. Entre la salida y la vuelta pasaron once días.
 
-Once días. Ida y vuelta.
+## Quién manejó la empresa mientras tanto
 
-## El detalle que casi nadie miró
+La directora financiera, Colette Kress, que quedó como CEO interina sin dejar las finanzas. El directorio, además, nombró por primera vez un presidente propio: Harvey Jones, que había sido CEO de Synopsys.
 
-¿Quién quedó al mando en esos once días? **La directora financiera**, Colette Kress, como CEO interina sin dejar la gerencia financiera. Y el directorio nombró, por primera vez en su historia, un presidente del directorio: Harvey Jones, ex CEO de Synopsys.
+TechCrunch informó que NVIDIA no tenía un plan de sucesión formal. La empresa más importante de la economía de la IA no tenía escrito quién la iba a dirigir si faltaba su fundador.
 
-Según TechCrunch, NVIDIA no tenía un plan de sucesión formal. La compañía más importante de la economía de la IA no sabía quién la iba a dirigir si faltaba su fundador.
+## Lo que se vio en esos once días
 
-## Lo que dejó al descubierto
+Los canales de tecnología lo contaron como un culebrón. A mí me interesa por otra razón: es el mismo problema que veo en muchas empresas familiares de acá, a otra escala.
 
-Los canales de tecnología lo contaron como un drama de pasillo. Visto con un poco de distancia, es un caso de manual sobre poder, dependencia y control.
+Un tercio del valor de la empresa se fue con una sola persona, y eso en una compañía con decenas de miles de empleados y procesos que copia medio mundo. En una empresa donde el dueño firma todo y conoce a cada cliente, la dependencia es mayor, solo que nadie le pone número.
 
-**1. El mercado le pone precio a una persona.** Un tercio del valor se fue con un solo nombre, en una empresa con decenas de miles de empleados y procesos de primer nivel. Si eso le pasa a NVIDIA, el riesgo de una empresa donde el dueño firma todo y conoce a cada cliente es mucho mayor, aunque nadie lo mida.
+Que la interina fuera la CFO tampoco es casualidad. En una crisis hay que sostener primero los pagos, los contratos y la relación con los bancos, y eso lo conoce quien lleva los números.
 
-**2. En una crisis manda quien entiende la caja.** No es casualidad que la interina haya sido la directora financiera. Cuando todo tiembla, lo primero que hay que sostener son los pagos, los contratos y la confianza de los bancos.
+También quedó claro que haber fundado la empresa no garantizaba controlarla. NVIDIA tiene una sola clase de acciones y Huang es dueño de una parte minoritaria, así que el directorio pudo pedirle que se fuera. Con Mark Zuckerberg no habría podido pasar, porque sus acciones con voto especial le dan la mayoría de los votos en Meta. En una crisis decide lo que digan los estatutos.
 
-**3. Fundar la empresa no es lo mismo que controlarla.** NVIDIA tiene una sola clase de acciones, y Huang es dueño de una parte minoritaria. Por eso el directorio pudo pedirle que se fuera. A Mark Zuckerberg no le habría pasado: sus acciones de voto especial le dan la mayoría de los votos en Meta. Quién decide en una crisis no lo define quién fundó la empresa, sino lo que dicen sus estatutos.
+Lo que me parece más útil vino después del regreso. NVIDIA creó un comité de seguridad nacional y control de exportaciones integrado solo por directores independientes, empezó a buscar un responsable de cumplimiento y, según la prensa, evalúa renovar el directorio.
 
-**4. El cambio de fondo vino después.** No fue la renuncia ni el regreso, sino lo que siguió: un comité de seguridad nacional y control de exportaciones formado solo por directores independientes, la búsqueda de un responsable de cumplimiento y, según la prensa, la idea de renovar el directorio.
+## La parte política
 
-## Cuando una empresa se vuelve asunto de Estado
+Lo más nuevo de la historia es que la decisión sobre quién dirige una empresa privada pasó, al menos en parte, por la Casa Blanca, y que el propio directorio lo puso por escrito. En Silicon Valley eso no se había visto. En nuestra región lo conocemos bien.
 
-Lo más nuevo de esta historia no es el escándalo. Es que la decisión sobre quién dirige una empresa privada pasó, al menos en parte, por la Casa Blanca, y el directorio lo dijo en su propio comunicado. Para Silicon Valley es una novedad. En nuestra región es una historia conocida.
+NVIDIA fabrica los chips con los que funciona casi toda la IA, y Estados Unidos los trata como trata la energía o la defensa: con controles de exportación y con la seguridad nacional como argumento. Durante años la tecnología se vendió como un mercado global donde compraba cualquiera que pudiera pagar. Hoy el acceso al cómputo depende cada vez más del país donde estés y de cómo se lleve tu gobierno con Washington.
 
-NVIDIA ya no es solo una empresa. Fabrica los chips sin los que no funciona la IA, y Estados Unidos los trata como trata la energía o la defensa: con controles de exportación y con la seguridad nacional sobre la mesa. Durante décadas, la tecnología se presentó como un mercado global y neutral, donde cualquiera que pagara podía comprar. Eso se terminó. El acceso a la capacidad de cómputo depende cada vez más de en qué país estés y de cómo se lleve tu gobierno con el de Washington.
+Paraguay no fabrica chips ni entrena modelos, y no va a competir en esa carrera. Lo que sí le toca decidir es de quién va a depender y en qué condiciones. Esa discusión acá casi no empezó, y me preocupa que la terminen definiendo otros.
 
-Para un país como Paraguay, que no fabrica chips ni entrena modelos, la pregunta no es si va a competir en esa carrera. Es de quién va a depender, y en qué condiciones. Esa conversación todavía no empezó en serio, y conviene que empiece antes de que otros la decidan por nosotros.
-
-Hay además una lección que va más allá de las empresas. Las instituciones que dependen de una persona indispensable son frágiles, sean un directorio, un gremio o un Estado. NVIDIA tuvo suerte: su fundador volvió en once días. Pero la señal sana no es que haya vuelto. Es que, pasado el susto, la empresa empezó a armar los contrapesos para que la próxima vez no dependa de la suerte.
+Depender de una persona indispensable vuelve frágil a cualquier institución, y eso vale para una empresa tanto como para un país. A NVIDIA le salió bien porque Huang volvió a los once días y porque aprovechó el susto para armar los contrapesos que no tenía. La mayoría de las empresas descubre que le faltaban cuando ya es tarde.

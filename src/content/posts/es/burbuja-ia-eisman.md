@@ -1,7 +1,7 @@
 ---
 title: "¿Burbuja de IA? Lo que ve el inversor que anticipó la crisis de 2008"
-description: "Steve Eisman, el de «The Big Short», dice que buena parte de la bolsa estadounidense depende hoy de dos empresas que pierden plata. Su diagnóstico sirve para algo más cercano: cuánto depende tu empresa de herramientas de IA cuyo precio todavía no es el real."
-consequence: "La IA que hoy usás a precio de promoción la financian inversores que esperan cobrarla: planificá como si el precio fuera a subir y no ates tu operación a un solo proveedor."
+description: "Steve Eisman, el inversor de «The Big Short», calcula que buena parte de la bolsa estadounidense depende hoy de dos empresas que pierden plata. Repaso su argumento y lo que puede significar para Paraguay."
+consequence: "La IA que hoy usás a precio de promoción la pagan inversores que esperan recuperar su plata. Conviene planificar con precios más altos y no depender de un solo proveedor."
 date: 2026-12-05T10:00:00
 topic: finanzas
 lang: es
@@ -42,54 +42,48 @@ sources:
     url: "https://www.youtube.com/watch?v=ZsKszAkq0jI"
 ---
 
-## La pregunta del año
+## Qué dice Eisman
 
-Steve Eisman se hizo famoso por apostar contra las hipotecas basura antes de 2008. Su historia es la de la película «The Big Short». Por eso, cuando dice que la bolsa vuelve a depender de una sola historia, vale la pena escucharlo. Gustavo Entrala lo entrevistó esta semana, y en noviembre Eisman repitió el argumento en el podcast The Diary of a CEO.
+Steve Eisman se hizo famoso por apostar contra las hipotecas basura antes de 2008; su historia es la de la película «The Big Short». Esta semana lo entrevistó Gustavo Entrala, y en noviembre había planteado lo mismo en el podcast The Diary of a CEO. Su tesis es que la bolsa de Estados Unidos volvió a depender de una sola historia.
 
-Su cuenta es simple: si se suman las tecnológicas, las grandes plataformas, las eléctricas, los bancos de inversión y los fabricantes de equipos que crecen gracias a la IA, **cerca del 65% del índice S&P 500 está atado a la inteligencia artificial**.
+Para llegar ahí suma las tecnológicas, las grandes plataformas, las eléctricas, los bancos de inversión y los fabricantes de equipos que crecen gracias a la IA. Según su cuenta, cerca del 65% del índice S&P 500 está atado a la inteligencia artificial.
 
-## Dos empresas sosteniendo un edificio
+## Quién paga la cuenta
 
-Lo más interesante del argumento no es el porcentaje, sino quién paga la cuenta.
+Para mí el dato más fuerte de la entrevista es otro. Según Eisman, cerca del 70% de los ingresos por IA de Microsoft, Amazon y Google viene de dos clientes, OpenAI y Anthropic, lo que equivale a entre el 25% y el 30% de lo que esas empresas facturan en la nube. Anthropic, en los papeles que presentó ante la SEC para salir a bolsa, declaró compromisos de compra por unos USD 895.000 millones, casi todo en capacidad de cómputo, y una pérdida operativa de USD 567 millones en el tercer trimestre.
 
-- Según Eisman, **cerca del 70% de los ingresos por IA** de Microsoft, Amazon y Google viene de dos clientes: OpenAI y Anthropic. Eso equivale a entre el 25% y el 30% de sus ingresos por servicios en la nube.
-- Anthropic declaró ante la SEC, en su proceso de salida a bolsa, compromisos de compra por **unos USD 895.000 millones**, casi todo en capacidad de cómputo.
-- En ese mismo documento, Anthropic informó una pérdida operativa de USD 567 millones en el tercer trimestre.
+Eisman ve dos puntos débiles en esa base. Parte del crecimiento de este año vino de empresas que les pidieron a sus equipos usar IA «cueste lo que cueste», y ese impulso se frenó a mitad de año. Además, en IA casi no hay barreras de entrada: la gente cambia de modelo sin problema y los modelos chinos abiertos ya son «suficientemente buenos» para muchas tareas. Por eso los precios bajaron este otoño.
 
-Eisman ve dos debilidades en esa base. La primera: parte del crecimiento de este año vino de empresas que pidieron a sus equipos usar IA «cueste lo que cueste», y ese impulso se frenó a mitad de año. La segunda: en IA casi no hay barreras de entrada. La gente cambia de modelo con facilidad, y los modelos chinos abiertos ya son «suficientemente buenos» para muchas tareas. Por eso los precios bajaron este otoño.
+## Más parecido a las punto com que a 2008
 
-## No es 2008: se parece más a las punto com
+Quien vivió 2008 piensa enseguida en las hipotecas. Eisman descarta esa comparación: si quiebra una empresa que no es un banco hay despidos y tal vez recesión, pero nadie teme quedarse sin poder sacar su plata del banco. Él lo compara con las punto com, por los pronósticos, el exceso de inversión y la velocidad, con la diferencia de que Microsoft, Amazon y Google están entre las empresas más rentables del mundo.
 
-Para quien vivió 2008, la comparación inmediata es con las hipotecas. Eisman la descarta. Si quiebra una empresa que no es un banco, hay despidos y quizá una recesión, pero no hay miedo a no poder sacar el dinero del banco. El parecido, dice, es con las punto com: los mismos pronósticos, el mismo exceso de inversión y la misma velocidad. Con una diferencia: Microsoft, Amazon y Google están entre las empresas más rentables del mundo.
+Cree que la discusión sobre si hay burbuja ya está vieja. La construcción de centros de datos se va a frenar y lo que importa es cuánto. Calcula que este año los grandes de la nube gastan unos USD 800.000 millones en construcción, más de la mitad del crecimiento del PIB de Estados Unidos. Una caída de entre 10% y 30% el año que viene le parecería sana; si la construcción se para, Estados Unidos entraría en recesión.
 
-Para él, el debate sobre si hay burbuja ya quedó viejo. La construcción de centros de datos se va a frenar, y el único dato que importa es cuánto. Su estimación es que este año los grandes de la nube gastan unos USD 800.000 millones en construcción, más de la mitad del crecimiento del PIB de Estados Unidos. Si esa construcción cae entre un 10% y un 30% el año que viene, cree que sería sano. Si se para, Estados Unidos entraría en recesión.
+## La deuda que no aparece en los balances
 
-## La señal que mira un financiero: la deuda que no aparece
+Como financiero, esta es la parte que más me interesó. Las grandes tecnológicas pasaron de tener caja de sobra a endeudarse para construir, y una parte de esa deuda no figura en sus balances.
 
-La parte más útil de la entrevista, para quien lee balances, es la financiación. Las grandes tecnológicas pasaron de generar caja de sobra a pedir prestado para construir. Y una parte de esa deuda no figura en sus balances.
+El ejemplo de Eisman es Hyperion, el centro de datos de Meta en Luisiana. Meta lo armó con fondos administrados por Blue Owl: los fondos tienen el 80% de la sociedad, Meta el 20%, y la sociedad tomó unos USD 27.000 millones de deuda. Meta alquila el centro y garantiza su valor residual, pero esa deuda no está en su balance. Eisman lo compara con los vehículos que usaba Enron. Aclara que no es lo mismo, y avisa que, si la IA rinde menos de lo prometido, estas estructuras van a salir a la luz.
 
-El ejemplo que da Eisman es el centro de datos Hyperion de Meta, en Luisiana. Meta lo armó como una sociedad con fondos de Blue Owl: los fondos tienen el 80%, Meta el 20%, y la sociedad tomó unos USD 27.000 millones de deuda. Meta alquila el centro y garantiza su valor residual, pero la deuda no está en su balance. Eisman lo compara con los vehículos que usó Enron. No dice que sea lo mismo, pero sí que, si la IA no rinde lo esperado, esas estructuras van a salir a la luz.
+Euge Oller agrega en su canal otro problema contable. Los chips quedan obsoletos en pocos años, mientras que la fibra óptica tendida en la burbuja de las punto com todavía se usa, y lo que se deprecia rápido tiene que pagarse rápido.
 
-Hay un segundo detalle contable que señala Euge Oller en su canal: los chips se vuelven obsoletos en pocos años, mientras que la fibra óptica que se tendió en la burbuja de las punto com todavía sirve. Una inversión que se deprecia rápido tiene que pagarse rápido.
+## Lejos de Wall Street
 
-## Lo que esto significa lejos de Wall Street
+Ninguna empresa paraguaya va a decidir si hay burbuja, pero muchas ya toman decisiones que dependen de la respuesta.
 
-Ninguna empresa paraguaya va a decidir si hay burbuja. Pero muchas ya toman decisiones que dependen de la respuesta.
+Lo primero es el precio. Los laboratorios todavía pierden plata con su operación y tienen comprometidos cientos de miles de millones de dólares en cómputo, así que en algún momento van a subir precios o recortar los planes gratuitos. Entrala lo viene diciendo hace meses en su canal. En español, encima, la cuenta sale más cara: una medición que él cita encontró que el mismo párrafo técnico consume cerca de un 60% más de tokens, la unidad con la que se cobra la IA, que en inglés.
 
-**1. El precio que pagás hoy no es el precio real.** Si los laboratorios todavía no ganan dinero con su operación y tienen comprometidos cientos de miles de millones de dólares en cómputo, en algún momento van a subir precios o recortar planes gratuitos. Gustavo Entrala ya lo advertía hace meses en su canal: la IA gratis tiene los días contados. Y en español la cuenta es más alta: una medición que cita Entrala encontró que el mismo párrafo técnico usa cerca de un 60% más de tokens, la unidad con la que se cobra la IA, que en inglés.
-
-**2. La dependencia de un proveedor es un riesgo financiero, no técnico.** Si tus procesos de facturación, atención al cliente o reportes funcionan con un solo modelo, una suba de precio o un cambio de condiciones te pega directo en el margen.
+Después está la dependencia. Si la facturación, la atención al cliente o los reportes de una empresa funcionan con un solo modelo, una suba de precio o un cambio de condiciones le pega directo en el margen. Es un riesgo financiero, aunque se suela discutir en el área de sistemas.
 
 ## Si se pincha, ¿qué nos toca?
 
-Eisman no pronostica un derrumbe. Pronostica un freno, y la diferencia importa. Pero vale la pena pensar los escenarios desde acá.
+Eisman anuncia un freno, no un derrumbe, y eso cambia bastante los escenarios.
 
-Si la construcción se frena de forma ordenada, como él cree sano, a Paraguay le llegaría de forma indirecta y por los canales de siempre: una economía estadounidense que crece menos, un dólar y unas tasas de interés que se mueven, inversores más cautos con los mercados emergentes y precios más flojos para materias primas como la soja y la carne. Nada que el país no haya atravesado antes.
+Si la construcción baja de forma ordenada, a Paraguay le llegaría de rebote, por los canales de siempre: una economía estadounidense que crece menos, movimientos en el dólar y en las tasas, inversores más cautelosos con los mercados emergentes y precios más flojos para la soja y la carne. Ya pasamos por cosas así.
 
-Si se para de golpe y Estados Unidos entra en recesión, esos mismos canales pegan más fuerte, y el crédito se encarece justo cuando más se lo necesita. Ahí la diferencia la marca quién llegó con deuda moderada y caja propia, sea una empresa, una familia o un Estado. Es la misma lección que deja la deuda fuera de balance de Meta, a otra escala: en los buenos años nadie lee la letra chica, y en los malos es lo único que importa.
+Si se frena de golpe y Estados Unidos entra en recesión, esos mismos canales pegan más fuerte y el crédito se encarece justo cuando más falta hace. Ahí aguantan mejor las empresas y las familias que llegaron con poca deuda y caja propia, que es lo mismo que enseña el caso de Meta a otra escala.
 
-Hay una tercera lectura, y es la más interesante: las burbujas dejan cosas. La fibra óptica que tendieron empresas que después quebraron abarató internet para el mundo entero, y sobre esa infraestructura barata nacieron los negocios de la década siguiente. Con la IA puede pasar algo parecido. A corto plazo, los laboratorios necesitan cobrar lo que gastaron, y los precios van a subir. A más largo plazo, si sobra capacidad de cómputo, la IA se va a abaratar para quien no pagó la construcción. Para un país que no compite en la carrera de los modelos, ahí hay una oportunidad: aprovechar lo que otros construyeron de más.
+Hay otra posibilidad que me parece la más interesante. La fibra que tendieron empresas que después quebraron terminó abaratando internet para todo el mundo, y sobre esa red barata se armaron los negocios de la década siguiente. Con la IA puede pasar algo parecido. En el corto plazo los laboratorios necesitan recuperar lo que gastaron y los precios van a subir, pero si después sobra capacidad de cómputo, la IA se va a abaratar para los que no pagaron la construcción. Un país que no compite en la carrera de los modelos podría aprovechar justamente eso.
 
-La transición, entonces, no pasa por creer o no creer en la IA. Pasa por usarla mientras está subsidiada sin volverse dependiente del subsidio: medir lo que rinde, poder cambiar de proveedor y no confundir lo que vale una acción con lo que sirve una herramienta.
-
-Las burbujas castigan a quien apuesta todo a que el precio siga subiendo. A quien aprende a usar la tecnología con números en la mano, casi siempre le dejan algo.
+Mientras tanto, lo sensato me parece usar la IA ahora que está subsidiada sin depender del subsidio: medir cuánto rinde cada uso, poder cambiar de proveedor y no mezclar el precio de una acción con la utilidad de una herramienta. Si la burbuja se desinfla, quien trabajó así se queda con la herramienta y con los números.

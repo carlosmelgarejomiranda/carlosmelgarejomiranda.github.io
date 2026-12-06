@@ -1,7 +1,7 @@
 ---
-title: "¿La IA rompió la criptografía que protege internet? Lo que pasó de verdad y qué hacer en tu empresa"
-description: "Un rumor recorrió el mundo en una semana. Ahora hay una confirmación a medias: Anthropic y OpenAI dicen que sus modelos encontraron debilidades en parte de la criptografía de internet, sin decir cuál. No es una amenaza inmediata, pero merece una reunión con tu equipo de sistemas."
-consequence: "Nadie publicó un ataque contra el cifrado que usás, pero las empresas que encontraron las fallas adelantaron su propia migración a 2027: hoy toca inventariar, no entrar en pánico."
+title: "¿La IA rompió la criptografía que protege internet? Lo que pasó de verdad"
+description: "Lo que empezó como un rumor terminó en una confirmación a medias: Anthropic y OpenAI dicen que sus modelos encontraron debilidades en parte de la criptografía de internet. No dijeron cuál, y aseguran que no hay una amenaza inmediata."
+consequence: "Nadie publicó un ataque contra el cifrado que usás, pero las empresas que encontraron las fallas adelantaron su migración a 2027. Conviene empezar por un inventario."
 date: 2026-12-05T11:00:00
 topic: ia
 lang: es
@@ -43,39 +43,33 @@ sources:
 
 ## El rumor
 
-A fines de noviembre, el informático Scott Aaronson escribió en su blog que estaba «virtualmente seguro» de que Anthropic y OpenAI tenían resultados importantes sobre criptoanálisis, según MIT Technology Review. Elon Musk y otros amplificaron la publicación y, en pocos días, se convirtió en un titular: **la IA habría roto RSA**, la matemática que protege buena parte de las transferencias bancarias, los pagos con tarjeta y los certificados de los sitios web.
-
-Si fuera cierto, sería una noticia del tamaño de una crisis financiera.
+A fines de noviembre, el informático Scott Aaronson escribió en su blog que estaba «virtualmente seguro» de que Anthropic y OpenAI tenían resultados importantes de criptoanálisis, según MIT Technology Review. Elon Musk y otros compartieron el post y en pocos días ya era titular: la IA habría roto RSA, la matemática detrás de buena parte de las transferencias bancarias, los pagos con tarjeta y los certificados de los sitios web. De ser cierto, estaríamos ante algo comparable a una crisis financiera.
 
 ## Lo que se sabe
 
-**Nadie publicó un ataque contra RSA-2048**, el estándar actual. No hay ningún paper, ningún ataque reproducible ni ninguna clave factorizada que lo demuestre. Pero la historia avanzó en cuatro pasos:
+Nadie publicó un ataque contra RSA-2048, que es el estándar actual. No hay paper, ni un ataque que se pueda reproducir, ni una clave factorizada que lo pruebe. Esto es lo que sí pasó, en orden:
 
-- **Dos récords en 16 días.** El 3 de septiembre, un equipo que trabajaba con un agente de IA factorizó RSA-260, de 862 bits. El 19 de septiembre, un ingeniero de Anthropic factorizó una clave RSA de 896 bits, la más grande lograda en público. Usó Claude para adaptar el software a miles de procesadores gráficos, y el cálculo tomó unos diez días. No hubo una matemática nueva: la IA hizo el trabajo de ingeniería.
-- **Un resultado teórico sobre la criptografía «del futuro».** El 30 de noviembre, Anthropic publicó cuatro trabajos sobre los nuevos estándares pensados para resistir a las computadoras cuánticas. Los propios autores dicen que, con los tamaños de clave que se usan, el método es mucho más lento que los que ya existen.
-- **La alerta oficial.** Después de una advertencia de la NSA, ocho empresas (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle) firmaron el 2 de diciembre una declaración conjunta. Piden a las organizaciones acelerar la migración a los algoritmos poscuánticos del NIST, el instituto de estándares de Estados Unidos.
-- **La confirmación a medias.** El 5 de diciembre, Anthropic y OpenAI dijeron que investigadores de cada empresa, por separado, encontraron debilidades en la matemática de parte de la criptografía de internet mientras probaban modelos no publicados. No dijeron qué algoritmos ni cuándo las encontraron. Sí dijeron que no es una amenaza inmediata, que no afecta a los estándares poscuánticos del NIST y que no van a publicar sus métodos. Las dos adelantaron su propia migración: la planeaban a varios años y ahora apuntan al primer semestre de 2027.
+- El 3 de septiembre, un equipo que trabajaba con un agente de IA factorizó RSA-260, un número de 862 bits. El 19, un ingeniero de Anthropic factorizó una clave RSA de 896 bits, la más grande lograda en público. Usó Claude para adaptar el software a miles de procesadores gráficos y el cálculo tardó unos diez días. La matemática era la de siempre; la IA aportó la ingeniería.
+- El 30 de noviembre, Anthropic publicó cuatro trabajos sobre los estándares nuevos, los pensados para resistir a las computadoras cuánticas. Los autores aclaran que, con los tamaños de clave que se usan, su método es mucho más lento que los que ya existen.
+- Después de una advertencia de la NSA, ocho empresas firmaron el 2 de diciembre una declaración conjunta: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle. Piden acelerar la migración a los algoritmos poscuánticos del NIST, el instituto de estándares de Estados Unidos.
+- El 5 de diciembre, Anthropic y OpenAI dijeron que investigadores de cada empresa, por separado, encontraron debilidades en la matemática de parte de la criptografía de internet mientras probaban modelos que todavía no publicaron. No dijeron qué algoritmos ni cuándo. Sí dijeron que no es una amenaza inmediata, que los estándares poscuánticos del NIST no están afectados y que no van a publicar sus métodos. Las dos tenían planeada su propia migración a varios años y ahora apuntan al primer semestre de 2027.
 
 ## Lo que cambió
 
-Los canales de divulgación exageraron el titular, pero acertaron en lo importante: el ritmo cambió.
+Los canales de divulgación exageraron el titular, aunque acertaron en que el ritmo cambió. Si dos empresas pasan de un plan de varios años a uno de seis meses, el resto debería tomar nota aunque no sepa qué encontraron.
 
-**1. Las empresas que encontraron el problema están actuando.** Cuando Anthropic y OpenAI pasan de un plan de varios años a seis meses, el mensaje para el resto es claro, aunque no digan qué encontraron.
+El riesgo más cercano está en el cifrado viejo. Las claves RSA de 1.024 bits siguen apareciendo en sistemas internos, certificados antiguos y equipos que nadie actualizó, y hoy están al alcance de cualquiera con un centro de datos lleno de procesadores gráficos. Para una empresa mediana, ahí está el problema concreto.
 
-**2. El riesgo inmediato es el cifrado viejo.** Las claves RSA de 1.024 bits, que todavía aparecen en sistemas internos, certificados viejos y equipos que nadie actualizó, ya están al alcance de quien tenga un centro de datos con suficientes procesadores gráficos. Ahí está el riesgo real para una empresa mediana.
+El reemplazo ya existe: el NIST publicó sus primeros estándares de criptografía poscuántica en agosto de 2024. Lo que falta es adoptarlos.
 
-**3. La solución ya existe.** El NIST publicó en agosto de 2024 sus primeros estándares de criptografía poscuántica. No hay que esperar a que alguien invente el reemplazo: hay que adoptarlo.
-
-**4. Los datos de hoy se pueden leer mañana.** Un atacante puede guardar hoy información cifrada y esperar a poder descifrarla. Contratos, datos de clientes y estrategias que tienen que seguir siendo secretos en 2032 ya están en juego.
+Hay además un riesgo que corre desde ahora. Un atacante puede guardar hoy información cifrada y esperar a tener cómo descifrarla, así que un contrato o una base de clientes que tiene que seguir siendo secreta en 2032 ya está expuesta.
 
 ## ¿Qué tan cerca estamos?
 
-Ni del apocalipsis ni de la calma. Hasta hoy, nadie mostró una forma de leer una transferencia bancaria o un pago con tarjeta protegidos con las claves actuales. Pero dos de las empresas que más saben del tema vieron algo que las hizo pasar de un plan de varios años a uno de seis meses, y prefieren no contar qué. Esa combinación, silencio y prisa, es la señal que hay que leer.
+Mi lectura es que seguimos lejos de un desastre, aunque más cerca que en septiembre. Hasta hoy nadie mostró cómo leer una transferencia o un pago con tarjeta protegidos con las claves actuales. Al mismo tiempo, dos de las empresas que más saben del tema vieron algo que les hizo adelantar varios años su propia migración, y eligieron no contar qué fue. Eso me preocupa más que cualquier titular.
 
-El precedente más parecido es el del año 2000. El error informático que iba a apagar bancos, aviones y redes eléctricas no apagó casi nada, y por eso muchos recuerdan el Y2K como una falsa alarma. No lo fue: no pasó nada porque gobiernos y empresas dedicaron años a corregir sus sistemas antes de la fecha. Con la criptografía hay una diferencia incómoda: no hay fecha en el calendario. Nadie sabe cuándo el cifrado de hoy va a dejar de alcanzar, y quien lo logre primero tal vez no lo anuncie.
+Lo más parecido que recuerdo es el año 2000. El famoso error del milenio iba a apagar bancos, aviones y redes eléctricas, y no apagó casi nada, por eso mucha gente lo recuerda como una falsa alarma. Salió bien porque gobiernos y empresas pasaron años corrigiendo sistemas antes del 31 de diciembre de 1999. Con la criptografía no hay una fecha así. Nadie sabe cuándo el cifrado actual va a dejar de alcanzar, y quien lo logre primero quizá no lo anuncie.
 
-Eso pone el peso donde corresponde. Una persona tiene poco para hacer, además de mantener actualizados el celular, la computadora y el navegador, que es por donde llegan los algoritmos nuevos. El trabajo de verdad está en las instituciones que guardan datos por décadas: bancos, registros de identidad, historias clínicas, el sistema tributario, la justicia. En un país donde muchos de esos sistemas son viejos y se actualizan con presupuestos cortos, la migración no es un tema técnico. Es una decisión de política pública, y conviene tomarla antes de que la tome un incidente.
+Una persona puede hacer poco más que mantener al día el celular, la computadora y el navegador, que es por donde llegan los algoritmos nuevos. El trabajo grande está en las instituciones que guardan datos durante décadas: bancos, registros de identidad, historias clínicas, el sistema tributario, la justicia. En Paraguay muchos de esos sistemas son viejos y se actualizan con presupuestos cortos, así que la migración termina siendo una decisión de política pública. Mejor tomarla con tiempo que después de un incidente.
 
-Para una empresa, el primer paso es modesto: saber dónde usa cifrado, empezar por lo más viejo y preguntarles a sus proveedores con qué fecha migran. No hace falta una emergencia. Hace falta no llegar último.
-
-La noticia no es que la IA haya roto internet. Es que la confianza sobre la que funciona internet ahora tiene fecha de revisión, aunque nadie sepa todavía cuál es.
+En una empresa alcanza con empezar por algo modesto: saber dónde usa cifrado, revisar primero lo más antiguo y preguntarles al banco, al procesador de pagos, al proveedor del ERP y a la nube con qué fecha migran. No es una emergencia, pero tampoco conviene quedar entre los últimos.

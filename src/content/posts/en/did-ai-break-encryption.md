@@ -1,7 +1,7 @@
 ---
-title: "Did AI break the encryption that protects the internet? What really happened, and what your company should do"
-description: "In one week a rumor went around the world. Now there is a partial confirmation: Anthropic and OpenAI say their models found weaknesses in some of the internet's cryptography, without saying which. It is not an immediate threat, but it deserves a meeting with your IT team."
-consequence: "Nobody has published an attack on the encryption you use, but the companies that found the flaws moved their own migration up to 2027: the job now is to take inventory, not to panic."
+title: "Did AI break the encryption that protects the internet? What really happened"
+description: "What started as a rumor ended in a partial confirmation: Anthropic and OpenAI say their models found weaknesses in some of the internet's cryptography. They did not say which, and they say there is no immediate threat."
+consequence: "Nobody has published an attack on the encryption you use, but the companies that found the flaws moved their migration up to 2027. A good place to start is an inventory."
 date: 2026-12-05T11:00:00
 topic: ia
 lang: en
@@ -43,39 +43,33 @@ sources:
 
 ## The rumor
 
-In late November, computer scientist Scott Aaronson wrote on his blog that he was "virtually certain" Anthropic and OpenAI held major cryptanalysis results, according to MIT Technology Review. Elon Musk and others amplified the post and within days it became a headline: **AI had broken RSA**, the math behind much of the world's bank transfers, card payments and website certificates.
-
-If it were true, it would be news on the scale of a financial crisis.
+In late November, computer scientist Scott Aaronson wrote on his blog that he was "virtually certain" Anthropic and OpenAI held major cryptanalysis results, according to MIT Technology Review. Elon Musk and others shared the post, and within days it was a headline: AI had supposedly broken RSA, the math behind much of the world's bank transfers, card payments and website certificates. If that were true, it would compare to a financial crisis.
 
 ## What we know
 
-**Nobody has published an attack on RSA-2048**, today's standard. There is no paper, no reproducible attack and no factored key to show it. But the story moved in four steps:
+Nobody has published an attack on RSA-2048, today's standard. There is no paper, no reproducible attack and no factored key to prove it. Here is what did happen, in order:
 
-- **Two records in 16 days.** On September 3, a team working with an AI agent factored RSA-260, an 862-bit number. On September 19, an Anthropic engineer factored an 896-bit RSA key, the largest done in public. He used Claude to adapt the software to thousands of graphics processors, and the computation took about ten days. There was no new math: AI did the engineering.
-- **A theoretical result on "future" cryptography.** On November 30, Anthropic published four papers on the new standards designed to resist quantum computers. The authors themselves say that, at the key sizes in use, the method is far slower than existing ones.
-- **The official alert.** After an NSA warning, eight companies (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle) signed a joint statement on December 2. It urges organizations to speed up their move to the post-quantum algorithms of NIST, the US standards body.
-- **The partial confirmation.** On December 5, Anthropic and OpenAI said researchers at each company, separately, found weaknesses in the math behind some of the internet's cryptography while testing unreleased models. They did not say which algorithms or when they found them. They did say it is not an immediate threat, that it does not affect NIST's post-quantum standards, and that they will not publish their methods. Both moved their own migration up: it was planned over several years, and now targets the first half of 2027.
+- On September 3, a team working with an AI agent factored RSA-260, an 862-bit number. On the 19th, an Anthropic engineer factored an 896-bit RSA key, the largest done in public. He used Claude to adapt the software to thousands of graphics processors, and the computation took about ten days. The math was the usual math; AI supplied the engineering.
+- On November 30, Anthropic published four papers on the new standards designed to resist quantum computers. The authors note that, at the key sizes in use, their method is far slower than existing ones.
+- After an NSA warning, eight companies signed a joint statement on December 2: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle. It asks organizations to speed up their move to the post-quantum algorithms of NIST, the US standards body.
+- On December 5, Anthropic and OpenAI said researchers at each company, separately, found weaknesses in the math behind some of the internet's cryptography while testing models they have not released. They did not say which algorithms or when. They did say it is not an immediate threat, that NIST's post-quantum standards are not affected and that they will not publish their methods. Both had planned their own migration over several years and now target the first half of 2027.
 
 ## What changed
 
-The explainer channels overstated the headline, but got the important part right: the pace has changed.
+The explainer channels overstated the headline, though they were right that the pace has changed. When two companies go from a multi-year plan to a six-month one, everyone else should take note, even without knowing what they found.
 
-**1. The companies that found the problem are acting.** When Anthropic and OpenAI go from a multi-year plan to six months, the message for everyone else is clear, even if they do not say what they found.
+The nearest risk is old encryption. 1,024-bit RSA keys still turn up in internal systems, old certificates and devices nobody updated, and today they are within reach of anyone with a data center full of graphics processors. For a mid-sized company, that is the concrete problem.
 
-**2. The immediate risk is old encryption.** 1,024-bit RSA keys, still found in internal systems, old certificates and devices nobody updated, are now within reach of anyone with a data center full of graphics processors. That is the real risk for a mid-sized company.
+The replacement already exists: NIST published its first post-quantum cryptography standards in August 2024. What is missing is adoption.
 
-**3. The fix already exists.** NIST published its first post-quantum cryptography standards in August 2024. Nobody needs to wait for a replacement to be invented: it needs to be adopted.
-
-**4. Today's data can be read tomorrow.** An attacker can store encrypted information now and wait until it can be decrypted. Contracts, client data and strategy that must stay secret in 2032 are already in play.
+There is also a risk that is running now. An attacker can store encrypted information today and wait until it can be decrypted, so a contract or a client database that has to stay secret in 2032 is already exposed.
 
 ## How close are we?
 
-Neither at the apocalypse nor at rest. So far, nobody has shown a way to read a bank transfer or a card payment protected with current keys. But two of the companies that know the field best saw something that made them go from a multi-year plan to a six-month one, and they would rather not say what. That combination, silence and haste, is the signal to read.
+My reading is that we are still far from a disaster, though closer than in September. So far nobody has shown how to read a transfer or a card payment protected with current keys. At the same time, two of the companies that know the field best saw something that made them move their own migration up by years, and chose not to say what it was. That worries me more than any headline.
 
-The closest precedent is the year 2000. The computer bug that was supposed to shut down banks, planes and power grids shut down almost nothing, which is why many remember Y2K as a false alarm. It was not: nothing happened because governments and companies spent years fixing their systems before the date. With cryptography there is an uncomfortable difference: there is no date on the calendar. Nobody knows when today's encryption will stop being enough, and whoever gets there first may not announce it.
+The closest precedent I can think of is the year 2000. The millennium bug was supposed to shut down banks, planes and power grids, and it shut down almost nothing, which is why many people remember it as a false alarm. It went well because governments and companies spent years fixing systems before December 31, 1999. Cryptography has no such date. Nobody knows when current encryption will stop being enough, and whoever gets there first may not announce it.
 
-That puts the weight where it belongs. An individual has little to do beyond keeping phone, computer and browser updated, which is how new algorithms arrive. The real work lies with the institutions that keep data for decades: banks, identity registries, medical records, the tax system, the courts. In a country where many of those systems are old and updated on tight budgets, the migration is not a technical issue. It is a public policy decision, and it is better made before an incident makes it.
+An individual can do little more than keep phone, computer and browser up to date, since that is how new algorithms arrive. The big work lies with institutions that keep data for decades: banks, identity registries, medical records, the tax system, the courts. In Paraguay many of those systems are old and updated on tight budgets, so the migration ends up being a public policy decision. Better to make it early than after an incident.
 
-For a company, the first step is modest: know where it uses encryption, start with the oldest, and ask its vendors by what date they will migrate. This does not call for an emergency. It calls for not being last.
-
-The news is not that AI broke the internet. It is that the trust the internet runs on now has a review date, even if nobody knows yet what it is.
+A company can start with something modest: find out where it uses encryption, check the oldest systems first, and ask its bank, payment processor, ERP vendor and cloud provider by what date they will migrate. It is not an emergency, but being among the last is not a good idea either.

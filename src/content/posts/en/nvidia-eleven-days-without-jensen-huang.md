@@ -1,7 +1,7 @@
 ---
 title: "Eleven days without Jensen Huang: what Nvidia's crisis teaches every board"
-description: "The most valuable company in AI lost its founder, a third of its market value, and then reappointed him in under two weeks. This is not Silicon Valley gossip. It is a textbook case of key-person risk."
-consequence: "If your company cannot survive a week without its founder, you do not have a succession plan: you have an uncovered risk."
+description: "Nvidia lost its founder and a third of its market value, then reappointed him in under two weeks. What happened in those eleven days applies to any company that depends on one person."
+consequence: "If your company cannot get through a week without its founder, the succession plan is still pending."
 date: 2026-12-05T12:00:00
 topic: ia
 lang: en
@@ -44,36 +44,34 @@ sources:
 
 ## What happened
 
-On November 12, Nvidia announced in a one-page release that Jensen Huang, its founder and the face of the AI revolution, was resigning as CEO and director, **effective immediately**. The release gave no reason. The press did: days earlier Huang had admitted to extramarital affairs, and the New York Times later linked one of those people to Chinese intelligence.
+On November 12, Nvidia put out a one-page release: Jensen Huang, its founder and the best-known face of the AI business, was stepping down as CEO and director, effective immediately. It gave no reason. The press did. Days earlier Huang had admitted to extramarital affairs, and the New York Times later linked one of those people to Chinese intelligence.
 
-According to CNBC, the stock fell about 33% between that admission and November 23. That day the board voted **unanimously** to reinstate him. Its release said it had received input from "senior levels" of the US government and that his return posed no national security risk. President Trump later said his intervention had been "very important." The stock closed the day up 31%.
+According to CNBC, the stock fell about 33% between that admission and November 23. On the 23rd the board voted unanimously to reinstate him. Its release said it had heard from "senior levels" of the US government and that his return posed no national security risk. Trump later said his intervention had been "very important." The stock rose 31% that day. Eleven days passed between the exit and the return.
 
-Eleven days. Out and back.
+## Who ran the company in the meantime
 
-## The detail almost nobody noticed
+The CFO, Colette Kress, served as interim CEO while keeping the finance job. The board also named its own chair for the first time: Harvey Jones, a former CEO of Synopsys.
 
-Who ran the company for those eleven days? **The CFO**, Colette Kress, as interim CEO while keeping the finance job. And the board named, for the first time in its history, a Chair of the Board: Harvey Jones, former CEO of Synopsys.
+TechCrunch reported that Nvidia had no formal succession plan. The most important company in the AI economy had nothing in writing about who would run it if its founder was gone.
 
-According to TechCrunch, Nvidia had no formal succession plan. The most important company in the AI economy did not know who would run it if its founder was gone.
+## What those eleven days showed
 
-## What it exposed
+Tech channels covered it as a soap opera. I find it interesting for a different reason: it is the same problem I see in many family businesses here, at a different scale.
 
-Tech channels told it as office drama. With a little distance, it is a textbook case about power, dependence and control.
+A third of the company's value left with one person, at a company with tens of thousands of employees and processes half the world copies. Where the owner signs everything and knows every client, the dependence is greater. Nobody puts a number on it.
 
-**1. Markets put a price on one person.** A third of the value left with a single name, at a company with tens of thousands of employees and world-class processes. If that happens to Nvidia, the risk at a company where the owner signs everything and knows every client is far greater, even if nobody measures it.
+The CFO stepping in was no accident either. In a crisis, payments, contracts and the relationship with the banks have to hold first, and the person who keeps the numbers knows them best.
 
-**2. In a crisis, the person who understands the cash is in charge.** It is no accident the interim CEO was the CFO. When everything shakes, the first things to hold up are payments, contracts and the banks' trust.
+It also became clear that founding the company did not guarantee controlling it. Nvidia has a single class of shares and Huang owns a minority stake, so the board could ask him to leave. That could not have happened to Mark Zuckerberg, whose special voting shares give him a majority of the votes at Meta. In a crisis, the bylaws decide.
 
-**3. Founding a company is not the same as controlling it.** Nvidia has a single class of shares, and Huang owns a minority stake. That is why the board could ask him to leave. It would not have happened to Mark Zuckerberg, whose special voting shares give him a majority of the votes at Meta. Who decides in a crisis is set by the bylaws, not by who founded the company.
+The most useful part came after his return. Nvidia set up a national security and export control committee made up only of independent directors, started looking for a chief compliance officer and, according to press reports, is weighing a board refresh.
 
-**4. The real change came afterwards.** Not the exit or the return, but what followed: a national security and export control committee made up only of independent directors, a search for a chief compliance officer and, according to press reports, the idea of renewing the board.
+## The political side
 
-## When a company becomes a matter of state
+The newest thing in this story is that the decision on who runs a private company went, at least in part, through the White House, and the board itself put that in writing. Silicon Valley had not seen that before. In Latin America we know it well.
 
-The newest part of this story is not the scandal. It is that the decision on who runs a private company went, at least in part, through the White House, and the board said so in its own release. For Silicon Valley that is new. In Latin America it is a familiar story.
+Nvidia makes the chips almost all AI runs on, and the US treats them the way it treats energy or defense: with export controls, and with national security as the argument. For years technology was sold as a global market where anyone who could pay could buy. Today access to computing power depends more and more on where you are and how your government gets along with Washington.
 
-Nvidia is no longer just a company. It makes the chips AI cannot run without, and the US treats them the way it treats energy or defense: with export controls and national security on the table. For decades, technology was presented as a global, neutral market where anyone who paid could buy. That is over. Access to computing power depends more and more on which country you are in and how your government gets along with Washington.
+Paraguay does not make chips or train models, and it will not compete in that race. What it does have to decide is whom it will depend on, and on what terms. That discussion has barely started here, and I worry others will end up settling it.
 
-For a country like Paraguay, which neither makes chips nor trains models, the question is not whether it will compete in that race. It is whom it will depend on, and on what terms. That conversation has not seriously started, and it should start before others decide it for us.
-
-There is also a lesson beyond business. Institutions that depend on one indispensable person are fragile, whether a board, an industry association or a state. Nvidia was lucky: its founder came back in eleven days. But the healthy signal is not that he came back. It is that, once the scare was over, the company started building the checks and balances so that next time it does not depend on luck.
+Depending on one indispensable person makes any institution fragile, a company as much as a country. It worked out for Nvidia because Huang came back after eleven days and because the company used the scare to build the checks it lacked. Most companies find out what they were missing when it is already too late.
