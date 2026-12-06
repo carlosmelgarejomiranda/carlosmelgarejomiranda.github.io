@@ -1,0 +1,140 @@
+---
+import Base from '../layouts/Base.astro';
+import Teaser from './Teaser.astro';
+import Subscribe from './Subscribe.astro';
+import Icon from './Icon.astro';
+import { SITE, t, TOPICS, getPosts, postUrl, fmtDate, readingMinutes, img, type Lang } from '../site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const L = t[lang];
+const posts = await getPosts(lang);
+const lead = posts[0];
+const rest = posts.slice(1, 5);
+const counts = Object.fromEntries(TOPICS.map((tp) => [tp, posts.filter((p) => p.data.topic === tp).length]));
+---
+<Base lang={lang} title={SITE.name} description={`${SITE.name}: ${L.tagline}. ${L.role}`} altHref={t[L.other].home} image={lead?.data.image ? img(lead.data.image.src, 1200) : undefined}>
+  {lead && (
+    <section class="wrap cover" aria-labelledby="lead-title">
+      <div class="cover-head">
+        <a class="label" href={`${L.archive}#${lead.data.topic}`}>{L.topicNames[lead.data.topic]}</a>
+        <span class="meta">{fmtDate(lead.data.date, lang)} · {readingMinutes(lead.body)} {L.minutes}</span>
+      </div>
+      <h1 id="lead-title" class="display"><a href={postUrl(lead)}>{lead.data.title}</a></h1>
+      {lead.data.image && (
+        <a href={postUrl(lead)} class="cover-photo-link" tabindex="-1" aria-hidden="true">
+          <div class="photo cover-photo">
+            <img src={img(lead.data.image.src, 1600)} srcset={`${img(lead.data.image.src, 800)} 800w, ${img(lead.data.image.src, 1600)} 1600w, ${img(lead.data.image.src, 2400)} 2400w`} sizes="(max-width: 1240px) 100vw, 1200px" alt="" width="2400" height="1200" fetchpriority="high" decoding="async" />
+          </div>
+        </a>
+      )}
+      <div class="cover-foot">
+        <p class="stand">{lead.data.description}</p>
+        <div class="cover-side">
+          <div class="one-line">
+            <span class="label">{L.inOneLine}</span>
+            <p>{lead.data.consequence}</p>
+          </div>
+          <a class="btn" href={postUrl(lead)}>{L.read}<Icon name="arrow" /></a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="wrap more" aria-labelledby="more-title">
+      <div class="sec-head">
+        <h2 id="more-title" class="display">{L.latest}</h2>
+        <a class="go" href={L.archive}>{L.back}<Icon name="arrow" /></a>
+      </div>
+      <div class="more-grid">
+        {rest.map((p) => <Teaser post={p} />)}
+      </div>
+    </section>
+  )}
+
+  <section id="temas" class="wrap topics" aria-labelledby="topics-title">
+    <h2 id="topics-title" class="label">{L.topicsTitle}</h2>
+    <ul>
+      {TOPICS.map((tp) => (
+        <li><a href={`${L.archive}#${tp}`}><span class="display tp">{L.topicNames[tp]}</span><span class="meta">{L.posts(counts[tp])}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="contacto" class="author" aria-labelledby="author-title">
+    <div class="wrap author-in">
+      <div class="author-photo">
+        <img src="/img/carlos-navy.jpg" width="800" height="800" alt={lang === 'es' ? 'Carlos Melgarejo' : 'Carlos Melgarejo'} loading="lazy" />
+      </div>
+      <div class="author-copy">
+        <span class="label light">{L.aboutTitle}</span>
+        <h2 id="author-title" class="display">{SITE.name}</h2>
+        {L.about.map((para) => <p>{para}</p>)}
+        <div class="author-actions">
+          <a class="btn light" href={SITE.cv[lang]}>{L.seeCv}<Icon name="arrow" /></a>
+          <a class="btn line-light" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn line-light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Escribirme' : 'Email me'}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Subscribe lang={lang} id="sub-home" />
+</Base>
+
+<style>
+  .cover { padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .cover-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+  .cover h1 { font-size: clamp(40px, 5.8vw, 84px); margin: 18px 0 clamp(28px, 4vw, 44px); max-width: 21ch; }
+  .cover h1 a { text-decoration: none; }
+  @media (hover: hover) and (pointer: fine) { .cover h1 a:hover { color: var(--accent); } }
+  .cover-photo { aspect-ratio: 2 / 1; }
+  .cover-photo img { animation: unveil 1100ms var(--ease-out) both; }
+  @keyframes unveil {
+    from { clip-path: inset(0 0 100% 0); transform: scale(1.06); }
+    to { clip-path: inset(0 0 0 0); transform: scale(1); }
+  }
+  .cover-foot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); margin-top: clamp(24px, 3vw, 36px); }
+  .stand { margin: 0; font-family: var(--serif); font-size: clamp(20px, 1.8vw, 25px); line-height: 1.45; color: var(--ink); }
+  .cover-side { display: grid; gap: 24px; align-content: start; justify-items: start; }
+  .one-line { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .one-line p { margin: 8px 0 0; font-family: var(--serif); font-size: 19px; line-height: 1.45; color: var(--ink-2); }
+
+  .more { padding-bottom: clamp(56px, 8vw, 104px); }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 2px solid var(--ink); padding-top: 18px; margin-bottom: 32px; }
+  .sec-head h2 { font-size: clamp(30px, 3.4vw, 44px); }
+  .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 56px); }
+
+  .topics { padding-bottom: clamp(56px, 8vw, 104px); }
+  .topics h2 { border-top: 1px solid var(--rule); padding-top: 18px; margin-bottom: 8px; }
+  .topics ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .topics li { border-bottom: 1px solid var(--rule); }
+  .topics a { display: grid; gap: 6px; padding: 18px 20px 18px 0; text-decoration: none; }
+  .tp { font-size: 24px; line-height: 1.15; transition: color 160ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .topics a:hover .tp { color: var(--accent); } }
+
+  .author { background: var(--navy); color: #fff; }
+  .author-in { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .author-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .label.light { color: #9fb6ff; }
+  .author h2 { font-size: clamp(36px, 4.4vw, 60px); margin: 12px 0 20px; }
+  .author p { font-family: var(--serif); font-size: 19px; line-height: 1.6; color: #dfe4f2; max-width: 58ch; margin: 0 0 16px; }
+  .author-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  @media (max-width: 1000px) {
+    .topics ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .cover-foot { grid-template-columns: 1fr; }
+    .cover-photo { aspect-ratio: 3 / 2; }
+    .more-grid { grid-template-columns: 1fr; }
+    .author-in { grid-template-columns: 1fr; }
+    .author-photo { max-width: 360px; }
+  }
+  @media (max-width: 560px) {
+    .topics ul { grid-template-columns: 1fr 1fr; }
+    .tp { font-size: 21px; }
+    .sec-head { flex-direction: column; align-items: flex-start; }
+  }
+</style>
