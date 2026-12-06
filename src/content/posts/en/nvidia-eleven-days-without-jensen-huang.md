@@ -56,23 +56,24 @@ Who ran the company for those eleven days? **The CFO**, Colette Kress, as interi
 
 According to TechCrunch, Nvidia had no formal succession plan. The most important company in the AI economy did not know who would run it if its founder was gone.
 
-## Why this matters even if you own no Nvidia shares
+## What it exposed
 
-Tech channels told it as drama. I read it the way I would in a boardroom in Asunción, because it is the same problem many family businesses here have, at a different scale.
+Tech channels told it as office drama. With a little distance, it is a textbook case about power, dependence and control.
 
-**1. Markets put a price on one person.** A third of the company's value left with a single name. If a listed company with thousands of engineers and world-class processes depends that much on its founder, picture a family business where the owner signs everything, knows every client and holds the bank passwords.
+**1. Markets put a price on one person.** A third of the value left with a single name, at a company with tens of thousands of employees and world-class processes. If that happens to Nvidia, the risk at a company where the owner signs everything and knows every client is far greater, even if nobody measures it.
 
-**2. The natural interim leader is the one who knows the numbers.** It is no accident the interim CEO was the CFO. In a crisis, a board needs someone who understands cash, contracts and the banks from day one.
+**2. In a crisis, the person who understands the cash is in charge.** It is no accident the interim CEO was the CFO. When everything shakes, the first things to hold up are payments, contracts and the banks' trust.
 
-**3. A board that only answers to the founder protects no one.** The real change at Nvidia was not the exit or the return. It was what came next: a national security and export control committee made up only of independent directors, a search for a chief compliance officer and, according to press reports, the idea of renewing the board.
+**3. Founding a company is not the same as controlling it.** Nvidia has a single class of shares, and Huang owns a minority stake. That is why the board could ask him to leave. It would not have happened to Mark Zuckerberg, whose special voting shares give him a majority of the votes at Meta. Who decides in a crisis is set by the bylaws, not by who founded the company.
 
-**4. Politics is now a business risk.** A government weighing in on who should run a private company is new for Silicon Valley. Less so in Paraguay. When a business is strategic, the relationship with the state deserves the same rigor as the relationship with the banks.
+**4. The real change came afterwards.** Not the exit or the return, but what followed: a national security and export control committee made up only of independent directors, a search for a chief compliance officer and, according to press reports, the idea of renewing the board.
 
-## What I would bring to the next board meeting
+## When a company becomes a matter of state
 
-- **A written succession plan**: who steps in if the founder or general manager is gone tomorrow, with what powers and for how long.
-- **Shared signatures and access**: banks, systems and contracts that do not depend on one person.
-- **At least one independent director** who does not owe the seat to the family.
-- **A stress test**: one week without the key person. What stops? Document that first.
+The newest part of this story is not the scandal. It is that the decision on who runs a private company went, at least in part, through the White House, and the board said so in its own release. For Silicon Valley that is new. In Latin America it is a familiar story.
 
-Nvidia was lucky: its founder came back in eleven days. Most companies do not get that margin.
+Nvidia is no longer just a company. It makes the chips AI cannot run without, and the US treats them the way it treats energy or defense: with export controls and national security on the table. For decades, technology was presented as a global, neutral market where anyone who paid could buy. That is over. Access to computing power depends more and more on which country you are in and how your government gets along with Washington.
+
+For a country like Paraguay, which neither makes chips nor trains models, the question is not whether it will compete in that race. It is whom it will depend on, and on what terms. That conversation has not seriously started, and it should start before others decide it for us.
+
+There is also a lesson beyond business. Institutions that depend on one indispensable person are fragile, whether a board, an industry association or a state. Nvidia was lucky: its founder came back in eleven days. But the healthy signal is not that he came back. It is that, once the scare was over, the company started building the checks and balances so that next time it does not depend on luck.

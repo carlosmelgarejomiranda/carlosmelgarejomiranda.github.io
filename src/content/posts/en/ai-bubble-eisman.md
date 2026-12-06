@@ -28,6 +28,12 @@ sources:
   - title: "Anthropic swings to $567M Q3 operating loss on $5bn of short-term compute"
     outlet: "PPC Land, Nov 2026"
     url: "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/"
+  - title: "Meta Announces Joint Venture With Funds Managed by Blue Owl Capital to Develop Hyperion Data Center"
+    outlet: "Meta, Oct 2025"
+    url: "https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/"
+  - title: "Meta convinces Blue Owl to cut $30B check for its Hyperion AI super cluster"
+    outlet: "The Register, Oct 17, 2025"
+    url: "https://www.theregister.com/2025/10/17/meta_blue_owl_hyperion/"
   - title: "¿Está la IA en Burbuja?"
     outlet: "Euge Oller, YouTube"
     url: "https://www.youtube.com/watch?v=RgozkUxyBbY"
@@ -46,27 +52,44 @@ His math is simple: add up tech, the big platforms, utilities, investment banks 
 
 The most interesting part of the argument is not the percentage but who pays the bill.
 
-- According to analyst estimates Eisman cites, **about 70% of the AI revenue** of Microsoft, Amazon and Google comes from two customers: OpenAI and Anthropic.
+- According to Eisman, **about 70% of the AI revenue** of Microsoft, Amazon and Google comes from two customers: OpenAI and Anthropic. That is between 25% and 30% of their cloud revenue.
 - In its IPO filing with the SEC, Anthropic disclosed purchase commitments of **about USD 895 billion**, almost all of it compute.
 - In the same filing, Anthropic reported a USD 567 million operating loss for the third quarter.
 
-Eisman frames it as a scenario, not a prediction: if those two customers stopped paying, the whole chain would stall. He leans toward calling it a bubble, but admits he is less sure than before. He adds another point: AI has almost no barriers to entry, because open Chinese models are already "good enough" for many tasks, which puts future margins in doubt.
+Eisman sees two weak spots in that base. First: part of this year's growth came from companies telling their teams to use AI "whatever it costs," and that push slowed by mid-year. Second: AI has almost no barriers to entry. People switch models easily, and open Chinese models are already "good enough" for many tasks. That is why prices fell this autumn.
+
+## Not 2008: closer to the dot-coms
+
+For anyone who lived through 2008, the obvious comparison is mortgages. Eisman rules it out. When a company that is not a bank fails, there are layoffs and maybe a recession, but nobody fears they cannot get their money out of the bank. The resemblance, he says, is to the dot-com era: the same forecasts, the same overinvestment, the same speed. With one difference: Microsoft, Amazon and Google are among the most profitable companies in the world.
+
+For him, the bubble debate is already stale. Data center construction is going to slow, and the only number that matters is by how much. His estimate is that the big cloud companies are spending about USD 800 billion on construction this year, more than half of US GDP growth. If that falls 10% to 30% next year, he thinks it would be healthy. If it stops, the US would go into recession.
+
+## The signal a finance person watches: debt that does not show
+
+The most useful part of the interview, for anyone who reads balance sheets, is the financing. Big tech went from generating more cash than it could use to borrowing to build. And part of that debt is not on their balance sheets.
+
+Eisman's example is Meta's Hyperion data center in Louisiana. Meta set it up as a joint venture with funds managed by Blue Owl: the funds own 80%, Meta 20%, and the venture took on about USD 27 billion of debt. Meta leases the campus and guarantees its residual value, but the debt is not on its balance sheet. Eisman compares it to the vehicles Enron used. He does not say it is the same thing, but he does say that if AI underdelivers, these structures will come to light.
+
+Euge Oller points out a second accounting detail on his channel: chips become obsolete in a few years, while the fiber laid during the dot-com bubble is still in use. An investment that depreciates fast has to pay for itself fast.
 
 ## What this means far from Wall Street
 
 No Paraguayan company will decide whether there is a bubble. But many are already making decisions that depend on the answer.
 
-**1. The price you pay today is not the real price.** If the labs do not yet make money on operations and have committed hundreds of billions of dollars to compute, at some point they will raise prices or cut free plans. Gustavo Entrala warned months ago on his channel that free AI's days are numbered.
+**1. The price you pay today is not the real price.** If the labs do not yet make money on operations and have committed hundreds of billions of dollars to compute, at some point they will raise prices or cut free plans. Gustavo Entrala warned months ago on his channel that free AI's days are numbered. And in Spanish the bill is higher: a measurement Entrala cites found the same technical paragraph uses about 60% more tokens, the unit AI is billed in, than in English.
 
 **2. Vendor dependence is a financial risk, not a technical one.** If your invoicing, customer service or reporting runs on a single model, a price hike or a change of terms hits your margin directly.
 
-**3. A bubble does not mean the technology is useless.** The internet survived the dot-com crash, and the companies that used it well came out stronger. The useful question is not whether AI will last, but whether your use case pays for itself.
+## If it pops, what reaches us?
 
-## How I would approach it
+Eisman does not forecast a crash. He forecasts a slowdown, and the difference matters. But it is worth thinking through the scenarios from here.
 
-- **Measure the return of each AI use**: hours saved, errors avoided and what it costs. If it cannot be measured, it is still an experiment.
-- **Budget for a higher-price scenario**, say double. If the case still works, it is solid.
-- **Design so you can switch models**: the data and processes are yours; the AI vendor is replaceable.
-- **Do not confuse the stock with the business**: an AI company losing market value does not make the tool that already saves hours in your back office any less useful.
+If construction slows in an orderly way, as he thinks would be healthy, it would reach Paraguay indirectly and through the usual channels: a slower US economy, a dollar and interest rates on the move, investors more cautious about emerging markets, and weaker prices for commodities like soy and beef. Nothing the country has not been through before.
 
-Bubbles punish those who bet everything on prices going up. They rarely punish companies that use the technology with the numbers in hand.
+If it stops abruptly and the US goes into recession, those same channels hit harder, and credit gets more expensive just when it is needed most. Then the difference is made by whoever arrived with moderate debt and their own cash, whether a company, a family or a state. It is the same lesson as Meta's off-balance-sheet debt, at a different scale: in good years nobody reads the fine print, and in bad years it is the only thing that matters.
+
+There is a third reading, and it is the most interesting: bubbles leave things behind. The fiber laid by companies that later went bankrupt made the internet cheaper for the whole world, and the next decade's businesses were built on that cheap infrastructure. Something similar may happen with AI. In the short term, the labs need to recoup what they spent, and prices will rise. In the longer term, if there is spare computing capacity, AI will get cheaper for those who did not pay for the build-out. For a country that is not competing in the model race, that is an opportunity: making use of what others overbuilt.
+
+The transition, then, is not about believing or not believing in AI. It is about using it while it is subsidized without becoming dependent on the subsidy: measuring what it delivers, being able to switch vendors, and not confusing what a stock is worth with what a tool is good for.
+
+Bubbles punish those who bet everything on prices going up. Those who learn to use the technology with the numbers in hand usually come away with something.

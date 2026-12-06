@@ -56,23 +56,24 @@ Once días. Ida y vuelta.
 
 Según TechCrunch, NVIDIA no tenía un plan de sucesión formal. La compañía más importante de la economía de la IA no sabía quién la iba a dirigir si faltaba su fundador.
 
-## Por qué esto te importa aunque no tengas acciones de NVIDIA
+## Lo que dejó al descubierto
 
-Los canales de tecnología lo contaron como un drama. Yo lo leo como lo leería en un directorio en Asunción, porque es el mismo problema que tienen muchas empresas familiares de acá, a otra escala.
+Los canales de tecnología lo contaron como un drama de pasillo. Visto con un poco de distancia, es un caso de manual sobre poder, dependencia y control.
 
-**1. El mercado le pone precio a una persona.** Un tercio del valor de la empresa se fue con un solo nombre. Si una empresa que cotiza en bolsa, con miles de ingenieros y procesos de primer nivel, depende tanto de su fundador, imaginá una empresa familiar donde el dueño firma todo, conoce a todos los clientes y tiene las claves del banco.
+**1. El mercado le pone precio a una persona.** Un tercio del valor se fue con un solo nombre, en una empresa con decenas de miles de empleados y procesos de primer nivel. Si eso le pasa a NVIDIA, el riesgo de una empresa donde el dueño firma todo y conoce a cada cliente es mucho mayor, aunque nadie lo mida.
 
-**2. El interino natural es el que conoce los números.** No es casualidad que el interino haya sido la CFO. En una crisis, el directorio necesita a alguien que entienda la caja, los contratos y a los bancos desde el primer día.
+**2. En una crisis manda quien entiende la caja.** No es casualidad que la interina haya sido la directora financiera. Cuando todo tiembla, lo primero que hay que sostener son los pagos, los contratos y la confianza de los bancos.
 
-**3. Un directorio que solo responde al fundador no protege a nadie.** El cambio de fondo en NVIDIA no fue la renuncia ni el regreso. Fue lo que vino después: un comité de seguridad nacional y control de exportaciones formado solo por directores independientes, la búsqueda de un responsable de cumplimiento y, según la prensa, la idea de renovar el directorio.
+**3. Fundar la empresa no es lo mismo que controlarla.** NVIDIA tiene una sola clase de acciones, y Huang es dueño de una parte minoritaria. Por eso el directorio pudo pedirle que se fuera. A Mark Zuckerberg no le habría pasado: sus acciones de voto especial le dan la mayoría de los votos en Meta. Quién decide en una crisis no lo define quién fundó la empresa, sino lo que dicen sus estatutos.
 
-**4. La política ya es un riesgo de negocio.** Que un gobierno opine sobre quién debe dirigir una empresa privada es nuevo para Silicon Valley. En Paraguay no tanto. Cuando el negocio es estratégico, la relación con el Estado se gestiona con la misma seriedad que la relación con los bancos.
+**4. El cambio de fondo vino después.** No fue la renuncia ni el regreso, sino lo que siguió: un comité de seguridad nacional y control de exportaciones formado solo por directores independientes, la búsqueda de un responsable de cumplimiento y, según la prensa, la idea de renovar el directorio.
 
-## Lo que yo llevaría a la próxima reunión de directorio
+## Cuando una empresa se vuelve asunto de Estado
 
-- **Una sucesión por escrito**: quién asume si el fundador o el gerente general falta mañana, con qué poderes y por cuánto tiempo.
-- **Las firmas y los accesos repartidos**: bancos, sistemas y contratos que no dependan de una sola persona.
-- **Al menos un director independiente**, que no le deba el puesto a la familia.
-- **Una prueba de estrés**: una semana sin la persona clave. ¿Qué se frena? Eso es lo que hay que documentar primero.
+Lo más nuevo de esta historia no es el escándalo. Es que la decisión sobre quién dirige una empresa privada pasó, al menos en parte, por la Casa Blanca, y el directorio lo dijo en su propio comunicado. Para Silicon Valley es una novedad. En nuestra región es una historia conocida.
 
-NVIDIA tuvo suerte: su fundador volvió en once días. La mayoría de las empresas no tiene ese margen.
+NVIDIA ya no es solo una empresa. Fabrica los chips sin los que no funciona la IA, y Estados Unidos los trata como trata la energía o la defensa: con controles de exportación y con la seguridad nacional sobre la mesa. Durante décadas, la tecnología se presentó como un mercado global y neutral, donde cualquiera que pagara podía comprar. Eso se terminó. El acceso a la capacidad de cómputo depende cada vez más de en qué país estés y de cómo se lleve tu gobierno con el de Washington.
+
+Para un país como Paraguay, que no fabrica chips ni entrena modelos, la pregunta no es si va a competir en esa carrera. Es de quién va a depender, y en qué condiciones. Esa conversación todavía no empezó en serio, y conviene que empiece antes de que otros la decidan por nosotros.
+
+Hay además una lección que va más allá de las empresas. Las instituciones que dependen de una persona indispensable son frágiles, sean un directorio, un gremio o un Estado. NVIDIA tuvo suerte: su fundador volvió en once días. Pero la señal sana no es que haya vuelto. Es que, pasado el susto, la empresa empezó a armar los contrapesos para que la próxima vez no dependa de la suerte.
