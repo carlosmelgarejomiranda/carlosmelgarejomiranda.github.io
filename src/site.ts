@@ -49,9 +49,9 @@ export const t = {
     topicsTitle: 'Temas',
     posts: (n: number) => (n === 1 ? '1 análisis' : `${n} análisis`),
     aboutTitle: 'Sobre el autor',
-    aboutLead: 'Leo la economía con números y la tecnología con criterio de negocio.',
+    aboutLead: 'Especialista en IA, negocios, finanzas y comercio internacional.',
     about: [
-      'Siete años en finanzas corporativas, tres al frente de la función financiera. Escribo sobre lo que mueve los resultados de una empresa y sobre cómo la IA automatiza operaciones, administración y reportes.',
+      'Acá comparto las últimas tendencias y noticias de cada área, y lo que significan para los negocios.',
     ],
     seeCv: 'Ver CV completo',
     contactTitle: 'Contacto',
@@ -100,9 +100,9 @@ export const t = {
     topicsTitle: 'Topics',
     posts: (n: number) => (n === 1 ? '1 analysis' : `${n} analyses`),
     aboutTitle: 'About the author',
-    aboutLead: 'I read the economy through numbers and technology through business judgment.',
+    aboutLead: 'Specialist in AI, business, finance and international trade.',
     about: [
-      'Seven years in corporate finance, three leading the finance function. I write about what moves a company’s results and how AI automates operations, administration and reporting.',
+      'Here I share the latest trends and news in each field, and what they mean for business.',
     ],
     seeCv: 'See full résumé',
     contactTitle: 'Contact',

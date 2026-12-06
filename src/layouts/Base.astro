@@ -50,7 +50,6 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
         <nav class="nav" id="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <a href={L.archive} aria-current={path.startsWith(L.archive) ? 'page' : undefined}>{L.nav.archive}</a>
           <a href={`${L.home}#temas`}>{L.nav.topics}</a>
-          <a href={SITE.cv[lang]}>{L.nav.cv}</a>
           <a href={`${L.home}#contacto`}>{L.nav.contact}</a>
           <a class="nav-cta" href="#suscribirse">{lang === 'es' ? 'Suscribirme' : 'Subscribe'}</a>
         </nav>
@@ -79,7 +78,6 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
         <ul>
           <li><a href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a></li>
           <li><a href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Correo' : 'Email'}</a></li>
-          <li><a href={SITE.cv[lang]}><Icon name="doc" />{L.nav.cv}</a></li>
           <li><a href={L.rss}><Icon name="rss" />RSS</a></li>
         </ul>
         <p class="foot-meta">© {new Date().getUTCFullYear()} {SITE.name} · Asunción, Paraguay · {lang === 'es' ? 'Fotos de Unsplash' : 'Photos from Unsplash'}</p>
