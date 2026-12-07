@@ -99,7 +99,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         {L.about.map((para) => <p>{para}</p>)}
         <div class="author-actions">
           <a class="btn light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Escribirme' : 'Email me'}</a>
-          <a class="btn line-light" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn linkedin" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
         </div>
       </div>
     </div>
@@ -129,6 +129,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .cover-text { display: grid; justify-items: start; }
   .cover-head { display: flex; align-items: center; gap: 14px; }
   .cover-head > div { display: grid; gap: 4px; }
+  .cover-head .label { font-size: clamp(14px, 1.2vw, 17px); letter-spacing: 0.14em; }
   .num { font-size: clamp(44px, 4.4vw, 64px); line-height: .8; font-style: italic; font-weight: 400; color: var(--accent); }
   .cover h1 { font-size: clamp(28px, 2.9vw, 42px); margin: 18px 0 14px; max-width: 22ch; }
   .cover h1 a { text-decoration: none; }
