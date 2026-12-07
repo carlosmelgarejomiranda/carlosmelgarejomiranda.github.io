@@ -12,7 +12,7 @@ interface Props {
   image?: string;
   type?: 'website' | 'article';
 }
-const { lang, title, description, altHref, image = '/img/carlos-retrato-1200.jpg', type = 'website' } = Astro.props;
+const { lang, title, description, altHref, image = `/img/og/home-${Astro.props.lang}.jpg`, type = 'website' } = Astro.props;
 const L = t[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === SITE.brand ? `${SITE.brand} — ${L.tagline}` : `${title} — ${SITE.brand}`;
@@ -39,6 +39,9 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    {ogImage.endsWith('.jpg') && <><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta property="og:image:alt" content={title === SITE.brand ? `${SITE.brand} — ${L.byAuthor}` : title} />
+    <meta name="twitter:image" content={ogImage} />
     <meta property="og:locale" content={lang === 'es' ? 'es_PY' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
@@ -54,9 +57,10 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
           <a href={L.archive} aria-current={path.startsWith(L.archive) ? 'page' : undefined}>{L.nav.archive}</a>
           <a href={`${L.home}#temas`}>{L.nav.topics}</a>
           <a href={`${L.home}#contacto`}>{L.nav.contact}</a>
-          <a class="nav-cta" href="#suscribirse">{lang === 'es' ? 'Suscribirme' : 'Subscribe'}</a>
+          <a class="nav-cta" href="#suscribirse"><Icon name="mail" />{lang === 'es' ? 'Suscribirme' : 'Subscribe'}</a>
         </nav>
         <div class="top-tools">
+          <a class="sub-mini" href="#suscribirse" aria-label={lang === 'es' ? 'Suscribirme' : 'Subscribe'}><Icon name="mail" /><span>{lang === 'es' ? 'Suscribirme' : 'Subscribe'}</span></a>
           <div class="lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
             {lang === 'es'
               ? <><span aria-current="true">ES</span><a href={altHref} hreflang="en" lang="en" aria-label="English">EN</a></>
@@ -82,6 +86,7 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
           <li><a class="btn linkedin-line on-dark" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a></li>
           <li><a class="btn line-light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Correo' : 'Email'}</a></li>
         </ul>
+        <p class="foot-mail">{lang === 'es' ? 'Escribime a' : 'Write to me at'} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         <p class="foot-meta">© {new Date().getUTCFullYear()} {SITE.name} · Asunción, Paraguay · {lang === 'es' ? 'Créditos de cada foto en su artículo' : 'Photo credits in each article'}</p>
       </div>
     </footer>
@@ -94,6 +99,14 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
       const setOpen = (open: boolean) => { btn?.setAttribute('aria-expanded', String(open)); nav?.classList.toggle('open', open); };
       btn?.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
       nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+        const label = b.textContent;
+        b.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(b.dataset.copy || ''); } catch { return; }
+          b.textContent = b.dataset.done || label; b.classList.add('done');
+          setTimeout(() => { b.textContent = label; b.classList.remove('done'); }, 1800);
+        });
+      });
       addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); } });
     </script>
   </body>
@@ -114,12 +127,17 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
   .nav a:not(.nav-cta)::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--ease-out); }
   .nav a[aria-current='page'] { color: var(--accent); }
   .nav a[aria-current='page']::after { transform: scaleX(1); }
-  .nav .nav-cta { margin-left: 10px; background: var(--ink); color: var(--bg); font-weight: 650; padding: 10px 16px; transition: background-color 160ms var(--ease-out); }
-  .nav .nav-cta:active { transform: scale(0.98); }
+  .nav .nav-cta, .sub-mini { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: var(--accent); color: #fbf6ee; font-weight: 700; font-size: 15px; letter-spacing: 0.01em; text-decoration: none; min-height: 44px; padding: 0 20px; box-shadow: 0 10px 22px -12px rgba(125,31,26,.75), inset 0 -2px 0 rgba(0,0,0,.18); transition: background-color 160ms var(--ease-out), transform 120ms var(--ease-out); touch-action: manipulation; }
+  .nav .nav-cta { margin-left: 12px; }
+  .nav .nav-cta :global(.icon), .sub-mini :global(.icon) { width: 1.2em; height: 1.2em; }
+  .nav .nav-cta:active, .sub-mini:active { transform: scale(0.97); }
+  .sub-mini { display: none; }
   .top-tools { display: flex; align-items: center; gap: 10px; }
-  .lang { display: inline-flex; border: 1px solid var(--rule); font-size: 12.5px; font-weight: 650; letter-spacing: 0.06em; }
-  .lang > * { display: grid; place-items: center; min-width: 38px; min-height: 34px; text-decoration: none; color: var(--ink-2); }
-  .lang [aria-current] { background: var(--ink); color: var(--bg); }
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); font-family: var(--display); font-size: 18px; font-weight: 600; letter-spacing: 0.02em; background: var(--bg); }
+  .lang > * { display: grid; place-items: center; min-width: 46px; min-height: 42px; text-decoration: none; color: var(--ink); transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); touch-action: manipulation; }
+  .lang > * + * { border-left: 1.5px solid var(--ink); }
+  .lang [aria-current] { background: var(--ink); color: var(--bg); font-style: italic; }
+  .lang a:active { transform: scale(0.96); }
   .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; place-items: center; touch-action: manipulation; }
   .bars { display: grid; gap: 6px; width: 20px; }
   .bars span { display: block; height: 2px; background: currentColor; transition: transform 220ms var(--ease-out); }
@@ -128,14 +146,16 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
   @media (hover: hover) and (pointer: fine) {
     .nav a:not(.nav-cta):hover { color: var(--accent); }
     .nav a:not(.nav-cta):hover::after { transform: scaleX(1); }
-    .nav .nav-cta:hover { background: var(--accent); }
-    .lang a:hover { color: var(--ink); background: var(--bg-2); }
+    .nav .nav-cta:hover, .sub-mini:hover { background: #5e1612; }
+    .lang a:hover { color: var(--accent); background: var(--bg-2); }
   }
   @media (max-width: 900px) {
     .top-in { min-height: 56px; gap: 12px; }
     .brand-mark { font-size: 22px; }
     .brand-by { font-size: 9.5px; letter-spacing: 0.14em; }
     .menu-btn { display: grid; }
+    .sub-mini { display: inline-flex; min-height: 42px; padding: 0 14px; font-size: 14px; gap: 7px; }
+    .lang > * { min-width: 40px; font-size: 16px; }
     .nav {
       position: absolute; left: 0; right: 0; top: 100%;
       flex-direction: column; align-items: stretch; gap: 0;
@@ -149,7 +169,7 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
     .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--rule); }
     .nav a:not(.nav-cta)::after { display: none; }
     .nav a[aria-current='page'] { color: var(--accent); }
-    .nav .nav-cta { margin: 16px 0 0; text-align: center; border-bottom: 0; }
+    .nav .nav-cta { margin: 16px 0 0; border-bottom: 0; min-height: 52px; font-size: 16px; }
   }
   .foot { background: var(--navy); color: var(--bg); }
   .foot-in { display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; padding-top: 44px; padding-bottom: max(32px, env(safe-area-inset-bottom)); align-items: start; }
@@ -159,6 +179,9 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
   .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
   .foot ul .btn { min-height: 50px; padding: 0 24px; font-size: 16px; }
   .foot ul .btn .icon { width: 1.25em; height: 1.25em; }
+  .foot-mail { grid-column: 1 / -1; margin: 0; font-size: 16px; color: var(--navy-2); }
+  .foot-mail a { color: var(--bg); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .foot-meta { grid-column: 1 / -1; margin: 0; font-size: 13.5px; color: #a89c8c; border-top: 1px solid rgba(243,238,229,.14); padding-top: 18px; }
+  @media (max-width: 480px) { .sub-mini { padding: 0; width: 42px; } .sub-mini span { display: none; } .top-tools { gap: 8px; } }
   @media (max-width: 720px) { .foot-in { grid-template-columns: 1fr; } }
 </style>
