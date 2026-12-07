@@ -17,7 +17,7 @@ const url = new URL(postUrl(post), Astro.site).toString();
 const share = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 const image = post.data.image;
 ---
-<Base lang={lang} title={post.data.title} description={post.data.description} altHref={twin ? postUrl(twin) : t[L.other].home} type="article" image={image ? img(image.src, 1200) : undefined}>
+<Base lang={lang} title={post.data.title} description={post.data.description} altHref={twin ? postUrl(twin) : t[L.other].home} type="article" image={image ? (image.src.startsWith('/img/covers/') ? image.src.replace('/img/covers/', '/img/og/').replace(/\.webp$/, '.jpg') : img(image.src, 1200)) : undefined}>
   <article>
     <header class="wrap head">
       <div class="kick"><a class="label" href={`${L.archive}#${post.data.topic}`}>{L.topicNames[post.data.topic]}</a><span class="micro">{SITE.brand}</span></div>

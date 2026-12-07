@@ -15,7 +15,7 @@ const rest = posts.slice(1, 5);
 const counts = Object.fromEntries(TOPICS.map((tp) => [tp, posts.filter((p) => p.data.topic === tp).length]));
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<Base lang={lang} title={SITE.brand} description={`${SITE.brand}, ${L.byAuthor}: ${L.tagline}.`} altHref={t[L.other].home} image={lead?.data.image ? img(lead.data.image.src, 1200) : undefined}>
+<Base lang={lang} title={SITE.brand} description={`${SITE.brand}, ${L.byAuthor}: ${L.tagline}.`} altHref={t[L.other].home}>
   <header class="wrap mast" aria-label={SITE.brand}>
     <div class="micro mast-row">
       <span>Asunción, Paraguay</span>
@@ -101,6 +101,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <a class="btn light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Escribirme' : 'Email me'}</a>
           <a class="btn linkedin" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
         </div>
+        <p class="mail-line">
+          <span class="micro">{lang === 'es' ? 'Correo' : 'Email'}</span>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          <button type="button" class="copy-btn" data-copy={SITE.email} data-done={lang === 'es' ? 'Copiado' : 'Copied'}>{lang === 'es' ? 'Copiar' : 'Copy'}</button>
+        </p>
       </div>
     </div>
   </section>
@@ -109,6 +114,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </Base>
 
 <style>
+  .mail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 22px 0 0; padding-top: 18px; border-top: 1px solid rgba(243,238,229,.18); }
+  .mail-line .micro { color: var(--gold); width: 100%; }
+  .mail-line a { color: var(--bg); font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .copy-btn { min-height: 36px; padding: 0 14px; background: transparent; color: var(--bg); border: 1px solid rgba(243,238,229,.5); font: 600 13.5px var(--sans); letter-spacing: .04em; cursor: pointer; touch-action: manipulation; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.done { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) { .copy-btn:hover { background: var(--bg); color: var(--ink); } }
   /* Masthead */
   .mast { padding-top: clamp(18px, 2.4vw, 30px); padding-bottom: clamp(20px, 3vw, 36px); }
   .mast-row { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
