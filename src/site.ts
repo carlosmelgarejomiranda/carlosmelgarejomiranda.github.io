@@ -5,6 +5,7 @@ export type Post = CollectionEntry<'posts'>;
 export type Topic = Post['data']['topic'];
 
 export const SITE = {
+  brand: 'Beyond Capital',
   name: 'Carlos Melgarejo',
   linkedin: 'https://www.linkedin.com/in/carlos-melgarejo-miranda-a02bb0170/',
   email: 'carlos.melgarejo.miranda@gmail.com',
@@ -27,7 +28,8 @@ export const t = {
     archive: '/analisis/',
     rss: '/rss.xml',
     nav: { archive: 'Análisis', topics: 'Temas', cv: 'CV', contact: 'Contacto' },
-    tagline: 'Finanzas, comercio internacional e IA aplicada al negocio',
+    tagline: 'Negocios, IA, finanzas y comercio internacional',
+    byAuthor: 'por Carlos Melgarejo',
     role: 'Análisis de finanzas, comercio internacional e inteligencia artificial para dueños y directores.',
     by: 'Por',
     read: 'Leer el análisis',
@@ -78,7 +80,8 @@ export const t = {
     archive: '/en/analysis/',
     rss: '/en/rss.xml',
     nav: { archive: 'Analysis', topics: 'Topics', cv: 'Résumé', contact: 'Contact' },
-    tagline: 'Finance, international trade and AI applied to business',
+    tagline: 'Business, AI, finance and international trade',
+    byAuthor: 'by Carlos Melgarejo',
     role: 'Analysis of finance, international trade and artificial intelligence for owners and boards.',
     by: 'By',
     read: 'Read the analysis',
@@ -147,7 +150,8 @@ export function readingMinutes(body: string | undefined) {
   return Math.max(1, Math.round(words / 220));
 }
 
-/** Unsplash CDN image at a given width. */
+/** Image at a given width: Unsplash CDN, or a local cover shipped as <name>-800.webp and <name>-1600.webp. */
 export function img(src: string, w: number) {
+  if (src.startsWith('/')) return src.replace(/\.webp$/, `-${w <= 900 ? 800 : 1600}.webp`);
   return `${src}?auto=format&fit=crop&w=${w}&q=78`;
 }

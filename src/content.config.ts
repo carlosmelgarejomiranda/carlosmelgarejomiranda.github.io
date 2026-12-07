@@ -13,7 +13,7 @@ const posts = defineCollection({
     /** Shared id that pairs the ES and EN versions of one post. */
     key: z.string(),
     slug: z.string(),
-    image: z.object({ src: z.string().url(), alt: z.string(), credit: z.string().url() }).optional(),
+    image: z.object({ src: z.string(), alt: z.string(), credit: z.string().url().optional(), creditLabel: z.string().optional() }).optional(),
     sources: z.array(z.object({ title: z.string(), url: z.string().url(), outlet: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),
