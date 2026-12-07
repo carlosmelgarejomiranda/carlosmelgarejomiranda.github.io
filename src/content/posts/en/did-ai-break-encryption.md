@@ -11,7 +11,7 @@ draft: false
 image:
   src: "/img/covers/cripto-en.webp"
   alt: 'Chained padlock over the word CIPHER, with the text "Did AI break encryption?"'
-  credit: "https://unsplash.com/photos/bqGBbLq_yfc"
+  caption: "Design: Beyond Capital."
 sources:
   - title: "OpenAI and Anthropic say newfound cryptography vulnerabilities 'aren't an immediate threat'"
     outlet: "TechCrunch, Dec 5, 2026"

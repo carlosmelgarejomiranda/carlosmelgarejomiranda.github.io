@@ -11,6 +11,7 @@ draft: false
 image:
   src: "/img/covers/burbuja-en.webp"
   alt: 'The word BUBBLE in large type under a soap bubble, with the text "An AI bubble?"'
+  caption: "Design: Beyond Capital."
 sources:
   - title: "¿Qué oculta el BOOM de la IA? Se lo pregunto al hombre que DESCUBRIÓ la gran BURBUJA de 2008"
     outlet: "Gustavo Entrala with Steve Eisman, YouTube"
