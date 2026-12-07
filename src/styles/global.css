@@ -103,6 +103,23 @@ a.label:hover { text-decoration: underline; }
   .btn.line-light:hover { background: var(--bg); color: var(--ink); border-color: var(--bg); }
 }
 
+/* LinkedIn calls to action: a deep LinkedIn blue, filled for the main ask, framed where a quieter one fits */
+.btn.linkedin {
+  background: #004182; border-color: #004182; color: #fff;
+  box-shadow: 0 12px 26px -14px rgba(0, 65, 130, .8);
+}
+.btn.linkedin-line { background: transparent; border: 1.5px solid #004182; color: #004182; }
+.btn.linkedin-line.on-dark { border-color: #8fb9e8; color: #cfe2f7; }
+.btn.linkedin .icon, .btn.linkedin-line .icon { width: 1.3em; height: 1.3em; }
+.btn.big { min-height: 58px; padding: 0 30px; font-size: 17px; gap: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn.linkedin:hover { background: #00305f; border-color: #00305f; color: #fff; transform: translateY(-1px); box-shadow: 0 16px 30px -14px rgba(0, 48, 95, .85); }
+  .btn.linkedin-line:hover { background: #004182; border-color: #004182; color: #fff; }
+  .btn.linkedin-line.on-dark:hover { background: #8fb9e8; border-color: #8fb9e8; color: #0b1a2c; }
+}
+.btn.linkedin:active, .btn.linkedin-line:active { transform: scale(0.98); }
+@media (max-width: 760px) { .btn.big { width: 100%; } }
+
 .go { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
 .go .icon { transition: transform 180ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
