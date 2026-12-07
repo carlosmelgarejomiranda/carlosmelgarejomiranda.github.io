@@ -37,7 +37,7 @@ const image = post.data.image;
         <div class="photo fig-photo">
           <img src={img(image.src, 1600)} srcset={`${img(image.src, 800)} 800w, ${img(image.src, 1600)} 1600w, ${img(image.src, 2400)} 2400w`} sizes="(max-width: 1240px) 100vw, 1160px" alt={image.alt} width="1600" height="900" fetchpriority="high" decoding="async" />
         </div>
-        <figcaption>{image.alt}.{image.credit && <> {L.photo}: <a href={image.credit} rel="noopener" target="_blank">{image.creditLabel ?? 'Unsplash'}</a></>}</figcaption>
+        <figcaption>{image.caption ?? `${image.alt}.`}{image.credit && <> {L.photo}: <a href={image.credit} rel="noopener" target="_blank">{image.creditLabel ?? 'Unsplash'}</a></>}</figcaption>
       </figure>
     )}
 
