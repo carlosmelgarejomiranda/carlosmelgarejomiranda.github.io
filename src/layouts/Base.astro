@@ -15,7 +15,7 @@ interface Props {
 const { lang, title, description, altHref, image = '/img/carlos-retrato-1200.jpg', type = 'website' } = Astro.props;
 const L = t[lang];
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === SITE.name ? `${SITE.name} — ${L.tagline}` : `${title} — ${SITE.name}`;
+const fullTitle = title === SITE.brand ? `${SITE.brand} — ${L.tagline}` : `${title} — ${SITE.brand}`;
 const path = Astro.url.pathname;
 const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).toString();
 ---
@@ -24,17 +24,17 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0a1330" />
+    <meta name="theme-color" content="#f3eee5" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={L.other} href={new URL(altHref, Astro.site)} />
     <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={L.rss} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.brand} href={L.rss} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://images.unsplash.com" />
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={SITE.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -46,7 +46,10 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
     <a class="skip" href="#main">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
     <header class="top" data-top>
       <div class="wrap top-in">
-        <a class="brand display" href={L.home}>{SITE.name}<span class="brand-tag">{L.tagline}</span></a>
+        <a class="brand" href={L.home} aria-label={`${SITE.brand}, ${L.byAuthor}`}>
+          <span class="brand-mark display" aria-hidden="true">Beyond <em>Capital</em></span>
+          <span class="brand-by" aria-hidden="true">{L.byAuthor}</span>
+        </a>
         <nav class="nav" id="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <a href={L.archive} aria-current={path.startsWith(L.archive) ? 'page' : undefined}>{L.nav.archive}</a>
           <a href={`${L.home}#temas`}>{L.nav.topics}</a>
@@ -72,14 +75,14 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
     <footer class="foot">
       <div class="wrap foot-in">
         <div>
-          <p class="foot-name display">{SITE.name}</p>
-          <p class="foot-tag">{L.tagline}</p>
+          <p class="foot-name display">Beyond <em>Capital</em></p>
+          <p class="foot-tag">{L.byAuthor} · {L.tagline}</p>
         </div>
         <ul>
           <li><a href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a></li>
           <li><a href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Correo' : 'Email'}</a></li>
         </ul>
-        <p class="foot-meta">© {new Date().getUTCFullYear()} {SITE.name} · Asunción, Paraguay · {lang === 'es' ? 'Fotos de Unsplash' : 'Photos from Unsplash'}</p>
+        <p class="foot-meta">© {new Date().getUTCFullYear()} {SITE.name} · Asunción, Paraguay · {lang === 'es' ? 'Créditos de cada foto en su artículo' : 'Photo credits in each article'}</p>
       </div>
     </footer>
     <script>
@@ -97,62 +100,65 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
 </html>
 
 <style>
-  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; z-index: 10; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px; z-index: 10; }
   .skip:focus { top: 12px; }
-  .top { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(255,255,255,.08); transition: box-shadow 200ms var(--ease-out); }
-  .top.scrolled { box-shadow: 0 8px 24px -12px rgba(5,10,30,.55); }
-  .top-in { display: flex; align-items: center; gap: 24px; min-height: 72px; }
-  .brand { display: flex; flex-direction: column; gap: 3px; font-size: 26px; line-height: 1; text-decoration: none; letter-spacing: -0.015em; font-weight: 600; margin-right: auto; }
-  .brand-tag { font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: 0.01em; color: var(--navy-2); }
+  .top { background: var(--bg); color: var(--ink); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--ink); transition: box-shadow 200ms var(--ease-out); }
+  .top.scrolled { box-shadow: 0 10px 24px -16px rgba(22,19,17,.35); }
+  .top-in { display: flex; align-items: center; gap: 20px; min-height: 64px; }
+  .brand { display: flex; flex-direction: column; gap: 4px; text-decoration: none; margin-right: auto; color: var(--ink); }
+  .brand-mark { font-size: 27px; line-height: 1; letter-spacing: -0.01em; font-weight: 500; white-space: nowrap; }
+  .brand-mark em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .brand-by { font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-2); }
   .nav { display: flex; align-items: center; gap: 2px; }
-  .nav a { position: relative; padding: 10px 14px; text-decoration: none; font-weight: 500; font-size: 15.5px; color: #e4e8f3; transition: color 160ms var(--ease-out); }
-  .nav a:not(.nav-cta)::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; background: #8fa8ff; transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--ease-out); }
-  .nav a[aria-current='page'] { color: #fff; }
+  .nav a { position: relative; padding: 8px 12px; text-decoration: none; font-weight: 500; font-size: 14.5px; color: var(--ink); transition: color 160ms var(--ease-out); }
+  .nav a:not(.nav-cta)::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 220ms var(--ease-out); }
+  .nav a[aria-current='page'] { color: var(--accent); }
   .nav a[aria-current='page']::after { transform: scaleX(1); }
-  .nav .nav-cta { margin-left: 10px; background: #fff; color: var(--navy); font-weight: 650; padding: 10px 16px; transition: background-color 160ms var(--ease-out); }
+  .nav .nav-cta { margin-left: 10px; background: var(--ink); color: var(--bg); font-weight: 650; padding: 10px 16px; transition: background-color 160ms var(--ease-out); }
   .nav .nav-cta:active { transform: scale(0.98); }
   .top-tools { display: flex; align-items: center; gap: 10px; }
-  .lang { display: inline-flex; border: 1px solid rgba(255,255,255,.28); font-size: 12.5px; font-weight: 650; letter-spacing: 0.06em; }
-  .lang > * { display: grid; place-items: center; min-width: 38px; min-height: 34px; text-decoration: none; color: #c9d0e4; }
-  .lang [aria-current] { background: rgba(255,255,255,.14); color: #fff; }
-  .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #fff; cursor: pointer; place-items: center; touch-action: manipulation; }
+  .lang { display: inline-flex; border: 1px solid var(--rule); font-size: 12.5px; font-weight: 650; letter-spacing: 0.06em; }
+  .lang > * { display: grid; place-items: center; min-width: 38px; min-height: 34px; text-decoration: none; color: var(--ink-2); }
+  .lang [aria-current] { background: var(--ink); color: var(--bg); }
+  .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; place-items: center; touch-action: manipulation; }
   .bars { display: grid; gap: 6px; width: 20px; }
   .bars span { display: block; height: 2px; background: currentColor; transition: transform 220ms var(--ease-out); }
   .menu-btn[aria-expanded='true'] .bars span:first-child { transform: translateY(4px) rotate(45deg); }
   .menu-btn[aria-expanded='true'] .bars span:last-child { transform: translateY(-4px) rotate(-45deg); }
   @media (hover: hover) and (pointer: fine) {
-    .nav a:not(.nav-cta):hover { color: #fff; }
+    .nav a:not(.nav-cta):hover { color: var(--accent); }
     .nav a:not(.nav-cta):hover::after { transform: scaleX(1); }
-    .nav .nav-cta:hover { background: var(--navy-2); }
-    .lang a:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .nav .nav-cta:hover { background: var(--accent); }
+    .lang a:hover { color: var(--ink); background: var(--bg-2); }
   }
-  @media (max-width: 1080px) { .brand-tag { display: none; } }
   @media (max-width: 900px) {
-    .top-in { min-height: 64px; gap: 12px; }
-    .brand { font-size: 23px; }
+    .top-in { min-height: 56px; gap: 12px; }
+    .brand-mark { font-size: 22px; }
+    .brand-by { font-size: 9.5px; letter-spacing: 0.14em; }
     .menu-btn { display: grid; }
     .nav {
       position: absolute; left: 0; right: 0; top: 100%;
       flex-direction: column; align-items: stretch; gap: 0;
-      background: var(--navy); border-top: 1px solid rgba(255,255,255,.1);
+      background: var(--bg); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--ink);
       padding: 8px var(--gutter) 20px;
-      box-shadow: 0 24px 40px -20px rgba(5,10,30,.7);
+      box-shadow: 0 24px 40px -24px rgba(22,19,17,.4);
       clip-path: inset(0 0 100% 0); visibility: hidden;
       transition: clip-path 280ms var(--ease-out), visibility 0s linear 280ms;
     }
     .nav.open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 320ms var(--ease-out); }
-    .nav a { padding: 16px 0; font-size: 19px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .nav a { padding: 14px 0; font-size: 17px; border-bottom: 1px solid var(--rule); }
     .nav a:not(.nav-cta)::after { display: none; }
-    .nav a[aria-current='page'] { color: #9fb6ff; }
+    .nav a[aria-current='page'] { color: var(--accent); }
     .nav .nav-cta { margin: 16px 0 0; text-align: center; border-bottom: 0; }
   }
-  .foot { background: var(--navy); color: #fff; }
-  .foot-in { display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; padding-top: 56px; padding-bottom: max(40px, env(safe-area-inset-bottom)); align-items: start; }
-  .foot-name { margin: 0; font-size: 30px; }
+  .foot { background: var(--navy); color: var(--bg); }
+  .foot-in { display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; padding-top: 44px; padding-bottom: max(32px, env(safe-area-inset-bottom)); align-items: start; }
+  .foot-name { margin: 0; font-size: 26px; font-weight: 500; }
+  .foot-name em { font-style: italic; font-weight: 400; color: var(--gold); }
   .foot-tag { margin: 6px 0 0; color: var(--navy-2); }
   .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
   .foot ul a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
   @media (hover: hover) and (pointer: fine) { .foot ul a:hover { text-decoration: underline; } }
-  .foot-meta { grid-column: 1 / -1; margin: 0; font-size: 13.5px; color: #9aa5c4; border-top: 1px solid rgba(255,255,255,.14); padding-top: 18px; }
+  .foot-meta { grid-column: 1 / -1; margin: 0; font-size: 13.5px; color: #a89c8c; border-top: 1px solid rgba(243,238,229,.14); padding-top: 18px; }
   @media (max-width: 720px) { .foot-in { grid-template-columns: 1fr; } }
 </style>
