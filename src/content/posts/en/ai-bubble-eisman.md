@@ -9,9 +9,8 @@ key: burbuja-ia
 slug: ai-bubble-eisman
 draft: false
 image:
-  src: "https://images.unsplash.com/photo-1649003515353-c58a239cf662"
-  alt: "Financial candlestick chart on a dark screen"
-  credit: "https://unsplash.com/photos/3r8rcSy0Ffg"
+  src: "/img/covers/burbuja-en.webp"
+  alt: 'The word BUBBLE in large type under a soap bubble, with the text "An AI bubble?"'
 sources:
   - title: "¿Qué oculta el BOOM de la IA? Se lo pregunto al hombre que DESCUBRIÓ la gran BURBUJA de 2008"
     outlet: "Gustavo Entrala with Steve Eisman, YouTube"

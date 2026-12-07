@@ -9,8 +9,8 @@ key: ia-criptografia
 slug: did-ai-break-encryption
 draft: false
 image:
-  src: "https://images.unsplash.com/photo-1508345228704-935cc84bf5e2"
-  alt: "Steel chain with a padlock securing a door"
+  src: "/img/covers/cripto-en.webp"
+  alt: 'Chained padlock over the word CIPHER, with the text "Did AI break encryption?"'
   credit: "https://unsplash.com/photos/bqGBbLq_yfc"
 sources:
   - title: "OpenAI and Anthropic say newfound cryptography vulnerabilities 'aren't an immediate threat'"
