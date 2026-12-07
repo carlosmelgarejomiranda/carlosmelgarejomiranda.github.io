@@ -23,7 +23,7 @@ const used = TOPICS.filter((tp) => posts.some((p) => p.data.topic === tp));
     )}
     {posts.length ? (
       <div class="grid">
-        {posts.map((p) => <div data-topic={p.data.topic}><Teaser post={p} headingLevel="h2" /></div>)}
+        {posts.map((p, i) => <div data-topic={p.data.topic}><Teaser post={p} headingLevel="h2" num={String(i + 1).padStart(2, '0')} /></div>)}
       </div>
     ) : <p class="none">{L.empty}</p>}
     <p class="none" hidden data-empty>{L.empty}</p>
@@ -50,19 +50,19 @@ const used = TOPICS.filter((tp) => posts.some((p) => p.data.topic === tp));
 </script>
 
 <style>
-  .arch { padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .arch { padding-top: clamp(28px, 4vw, 52px); padding-bottom: clamp(44px, 6vw, 80px); }
   header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: end; border-bottom: 2px solid var(--ink); padding-bottom: 28px; }
-  h1 { font-size: clamp(48px, 7vw, 96px); }
-  header p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+  h1 { font-size: clamp(34px, 4.2vw, 56px); }
+  header p { margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 40px; }
   .filters button {
-    min-height: 40px; padding: 0 16px; border: 1px solid var(--rule); background: #fff; color: var(--ink);
+    min-height: 40px; padding: 0 16px; border: 1px solid var(--rule); background: transparent; color: var(--ink);
     font-weight: 550; font-size: 15px; cursor: pointer; border-radius: 999px; touch-action: manipulation;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
   }
-  .filters button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   @media (hover: hover) and (pointer: fine) { .filters button[aria-pressed='false']:hover { border-color: var(--ink); } }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(24px, 3vw, 40px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 3vw, 36px); }
   .none { color: var(--ink-2); }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 680px) {

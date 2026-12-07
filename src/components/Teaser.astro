@@ -1,7 +1,7 @@
 ---
 import { t, postUrl, fmtDate, img, type Post } from '../site';
-interface Props { post: Post; size?: 'md' | 'sm'; headingLevel?: 'h2' | 'h3' }
-const { post, size = 'md', headingLevel = 'h3' } = Astro.props;
+interface Props { post: Post; size?: 'md' | 'sm'; headingLevel?: 'h2' | 'h3'; num?: string }
+const { post, size = 'md', headingLevel = 'h3', num } = Astro.props;
 const L = t[post.data.lang];
 const H = headingLevel;
 ---
@@ -9,10 +9,10 @@ const H = headingLevel;
   <a href={postUrl(post)} class="t-link">
     {post.data.image && (
       <div class="photo t-photo">
-        <img src={img(post.data.image.src, size === 'md' ? 900 : 600)} srcset={`${img(post.data.image.src, 600)} 600w, ${img(post.data.image.src, 1200)} 1200w`} sizes="(max-width: 760px) 100vw, 50vw" alt={post.data.image.alt} width="1200" height="800" loading="lazy" decoding="async" />
+        <img src={img(post.data.image.src, size === 'md' ? 900 : 600)} srcset={`${img(post.data.image.src, 600)} 600w, ${img(post.data.image.src, 1200)} 1200w`} sizes="(max-width: 760px) 100vw, 50vw" alt={post.data.image.alt} width="1600" height="900" loading="lazy" decoding="async" />
       </div>
     )}
-    <span class="label">{L.topicNames[post.data.topic]}</span>
+    <span class="t-kick">{num && <span class="t-num display" aria-hidden="true">{num}</span>}<span class="label">{L.topicNames[post.data.topic]}</span></span>
     <H class="display t-title">{post.data.title}</H>
     <p class="t-stand">{post.data.description}</p>
     <span class="meta">{fmtDate(post.data.date, post.data.lang)}</span>
@@ -21,13 +21,16 @@ const H = headingLevel;
 
 <style>
   .t-link { display: grid; gap: 10px; text-decoration: none; }
-  .t-photo { aspect-ratio: 3 / 2; margin-bottom: 8px; }
-  .t-title { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; }
-  .sm .t-title { font-size: clamp(22px, 1.9vw, 27px); }
-  .t-stand { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.5; color: var(--ink-2); }
-  .sm .t-stand { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .t-photo { aspect-ratio: 16 / 9; margin-bottom: 8px; }
+  .t-kick { display: flex; align-items: baseline; gap: 12px; border-top: 1px solid var(--ink); padding-top: 10px; }
+  .t-num { font-size: 30px; line-height: .8; font-style: italic; font-weight: 400; color: var(--accent); }
+  .t-title { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -0.015em; }
+  .sm .t-title { font-size: clamp(18px, 1.4vw, 20px); }
+  .t-stand { margin: 0; font-family: var(--serif); font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .sm .t-stand { font-size: 15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   @media (hover: hover) and (pointer: fine) {
     .t-link:hover .t-title { color: var(--accent); }
+    .t-link:hover .t-num { transform: translateX(-2px); }
   }
   .t-title { transition: color 160ms var(--ease-out); }
 </style>
