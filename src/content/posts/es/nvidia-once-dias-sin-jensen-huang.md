@@ -12,7 +12,8 @@ image:
   src: "/img/covers/nvidia-es.webp"
   alt: "Jensen Huang, fundador de NVIDIA, delante de la palabra NVIDIA, con el texto «−33%: once días sin su fundador»"
   credit: "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_011.jpg"
-  creditLabel: "Anders Eidesvik, Wikimedia Commons, CC BY 4.0 (recortada)"
+  caption: "Jensen Huang."
+  creditLabel: "Anders Eidesvik, CC BY 4.0"
 sources:
   - title: "NVIDIA Announces CEO Transition (8-K, anexo 99.1)"
     outlet: "SEC, 12 nov. 2026"
@@ -57,7 +58,7 @@ TechCrunch informó que NVIDIA no tenía un plan de sucesión formal. La empresa
 
 ## Lo que se vio en esos once días
 
-Los canales de tecnología lo contaron como un culebrón. A mí me interesa por otra razón: es el mismo problema que veo en muchas empresas familiares de acá, a otra escala.
+Los canales de tecnología lo contaron como una telenovela. A mí me interesa por otra razón: es el mismo problema que veo en muchas empresas familiares de acá, a otra escala.
 
 Un tercio del valor de la empresa se fue con una sola persona, y eso en una compañía con decenas de miles de empleados y procesos que copia medio mundo. En una empresa donde el dueño firma todo y conoce a cada cliente, la dependencia es mayor, solo que nadie le pone número.
 

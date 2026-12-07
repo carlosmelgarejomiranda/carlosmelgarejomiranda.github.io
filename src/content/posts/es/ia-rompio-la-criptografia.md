@@ -11,7 +11,7 @@ draft: false
 image:
   src: "/img/covers/cripto-es.webp"
   alt: "Candado con cadena sobre la palabra CIFRADO, con el texto «¿La IA rompió el cifrado?»"
-  credit: "https://unsplash.com/photos/bqGBbLq_yfc"
+  caption: "Diseño: Beyond Capital."
 sources:
   - title: "OpenAI and Anthropic say newfound cryptography vulnerabilities 'aren't an immediate threat'"
     outlet: "TechCrunch, 5 dic. 2026"
@@ -43,7 +43,7 @@ sources:
 
 ## El rumor
 
-A fines de noviembre, el informático Scott Aaronson escribió en su blog que estaba «virtualmente seguro» de que Anthropic y OpenAI tenían resultados importantes de criptoanálisis, según MIT Technology Review. Elon Musk y otros compartieron el post y en pocos días ya era titular: la IA habría roto RSA, la matemática detrás de buena parte de las transferencias bancarias, los pagos con tarjeta y los certificados de los sitios web. De ser cierto, estaríamos ante algo comparable a una crisis financiera.
+A fines de noviembre, el científico de la computación Scott Aaronson escribió en su blog que estaba «virtualmente seguro» de que Anthropic y OpenAI tenían resultados importantes de criptoanálisis, según MIT Technology Review. Elon Musk y otros compartieron el post y en pocos días ya era titular: la IA habría roto RSA, la matemática detrás de buena parte de las transferencias bancarias, los pagos con tarjeta y los certificados de los sitios web. De ser cierto, estaríamos ante algo comparable a una crisis financiera.
 
 ## Lo que se sabe
 

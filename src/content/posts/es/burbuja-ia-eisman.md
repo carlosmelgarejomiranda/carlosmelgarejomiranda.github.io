@@ -11,6 +11,7 @@ draft: false
 image:
   src: "/img/covers/burbuja-es.webp"
   alt: "La palabra BURBUJA en letras grandes bajo una pompa de jabón, con el texto «¿Burbuja de IA?»"
+  caption: "Diseño: Beyond Capital."
 sources:
   - title: "¿Qué oculta el BOOM de la IA? Se lo pregunto al hombre que DESCUBRIÓ la gran BURBUJA de 2008"
     outlet: "Gustavo Entrala con Steve Eisman, YouTube"
@@ -51,7 +52,7 @@ Para llegar ahí suma las tecnológicas, las grandes plataformas, las eléctrica
 
 Para mí el dato más fuerte de la entrevista es otro. Según Eisman, cerca del 70% de los ingresos por IA de Microsoft, Amazon y Google viene de dos clientes, OpenAI y Anthropic, lo que equivale a entre el 25% y el 30% de lo que esas empresas facturan en la nube. Anthropic, en los papeles que presentó ante la SEC para salir a bolsa, declaró compromisos de compra por unos USD 895.000 millones, casi todo en capacidad de cómputo, y una pérdida operativa de USD 567 millones en el tercer trimestre.
 
-Eisman ve dos puntos débiles en esa base. Parte del crecimiento de este año vino de empresas que les pidieron a sus equipos usar IA «cueste lo que cueste», y ese impulso se frenó a mitad de año. Además, en IA casi no hay barreras de entrada: la gente cambia de modelo sin problema y los modelos chinos abiertos ya son «suficientemente buenos» para muchas tareas. Por eso los precios bajaron este otoño.
+Eisman ve dos puntos débiles en esa base. Parte del crecimiento de este año vino de empresas que les pidieron a sus equipos usar IA «cueste lo que cueste», y ese impulso se frenó a mitad de año. Además, en IA casi no hay barreras de entrada: la gente cambia de modelo sin problema y los modelos chinos abiertos ya son «suficientemente buenos» para muchas tareas. Por eso los precios bajaron en los últimos meses.
 
 ## Más parecido a las punto com que a 2008
 
@@ -75,7 +76,7 @@ Lo primero es el precio. Los laboratorios todavía pierden plata con su operaci�
 
 Después está la dependencia. Si la facturación, la atención al cliente o los reportes de una empresa funcionan con un solo modelo, una suba de precio o un cambio de condiciones le pega directo en el margen. Es un riesgo financiero, aunque se suela discutir en el área de sistemas.
 
-## Si se pincha, ¿qué nos toca?
+## Si explota, ¿qué nos toca?
 
 Eisman anuncia un freno, no un derrumbe, y eso cambia bastante los escenarios.
 
