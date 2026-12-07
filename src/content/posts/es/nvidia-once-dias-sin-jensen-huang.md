@@ -9,9 +9,10 @@ key: nvidia-huang
 slug: nvidia-once-dias-sin-jensen-huang
 draft: false
 image:
-  src: "https://images.unsplash.com/photo-1555618565-9f2b0323a10d"
-  alt: "Primer plano de una tarjeta gráfica"
-  credit: "https://unsplash.com/photos/TErYPw4o1KM"
+  src: "/img/covers/nvidia-es.webp"
+  alt: "Jensen Huang, fundador de NVIDIA, delante de la palabra NVIDIA, con el texto «−33%: once días sin su fundador»"
+  credit: "https://commons.wikimedia.org/wiki/File:Jensen_huang_stanford_2026-04-30_011.jpg"
+  creditLabel: "Anders Eidesvik, Wikimedia Commons, CC BY 4.0 (recortada)"
 sources:
   - title: "NVIDIA Announces CEO Transition (8-K, anexo 99.1)"
     outlet: "SEC, 12 nov. 2026"

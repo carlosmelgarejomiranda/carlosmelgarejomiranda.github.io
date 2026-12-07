@@ -9,8 +9,8 @@ key: ia-criptografia
 slug: ia-rompio-la-criptografia
 draft: false
 image:
-  src: "https://images.unsplash.com/photo-1508345228704-935cc84bf5e2"
-  alt: "Cadena de acero con candado cerrando una puerta"
+  src: "/img/covers/cripto-es.webp"
+  alt: "Candado con cadena sobre la palabra CIFRADO, con el texto «¿La IA rompió el cifrado?»"
   credit: "https://unsplash.com/photos/bqGBbLq_yfc"
 sources:
   - title: "OpenAI and Anthropic say newfound cryptography vulnerabilities 'aren't an immediate threat'"

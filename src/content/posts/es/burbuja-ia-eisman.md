@@ -9,9 +9,8 @@ key: burbuja-ia
 slug: burbuja-ia-eisman
 draft: false
 image:
-  src: "https://images.unsplash.com/photo-1649003515353-c58a239cf662"
-  alt: "Gráfico de velas financieras en una pantalla oscura"
-  credit: "https://unsplash.com/photos/3r8rcSy0Ffg"
+  src: "/img/covers/burbuja-es.webp"
+  alt: "La palabra BURBUJA en letras grandes bajo una pompa de jabón, con el texto «¿Burbuja de IA?»"
 sources:
   - title: "¿Qué oculta el BOOM de la IA? Se lo pregunto al hombre que DESCUBRIÓ la gran BURBUJA de 2008"
     outlet: "Gustavo Entrala con Steve Eisman, YouTube"
