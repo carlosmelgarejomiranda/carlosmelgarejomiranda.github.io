@@ -79,8 +79,8 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
           <p class="foot-tag">{L.byAuthor} · {L.tagline}</p>
         </div>
         <ul>
-          <li><a href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a></li>
-          <li><a href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Correo' : 'Email'}</a></li>
+          <li><a class="btn linkedin-line on-dark" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a></li>
+          <li><a class="btn line-light" href={`mailto:${SITE.email}`}><Icon name="mail" />{lang === 'es' ? 'Correo' : 'Email'}</a></li>
         </ul>
         <p class="foot-meta">© {new Date().getUTCFullYear()} {SITE.name} · Asunción, Paraguay · {lang === 'es' ? 'Créditos de cada foto en su artículo' : 'Photo credits in each article'}</p>
       </div>
@@ -156,9 +156,9 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
   .foot-name { margin: 0; font-size: 26px; font-weight: 500; }
   .foot-name em { font-style: italic; font-weight: 400; color: var(--gold); }
   .foot-tag { margin: 6px 0 0; color: var(--navy-2); }
-  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
-  .foot ul a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; min-height: 44px; }
-  @media (hover: hover) and (pointer: fine) { .foot ul a:hover { text-decoration: underline; } }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  .foot ul .btn { min-height: 50px; padding: 0 24px; font-size: 16px; }
+  .foot ul .btn .icon { width: 1.25em; height: 1.25em; }
   .foot-meta { grid-column: 1 / -1; margin: 0; font-size: 13.5px; color: #a89c8c; border-top: 1px solid rgba(243,238,229,.14); padding-top: 18px; }
   @media (max-width: 720px) { .foot-in { grid-template-columns: 1fr; } }
 </style>
