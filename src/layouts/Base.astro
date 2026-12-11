@@ -110,12 +110,23 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
       });
       addEventListener('keydown', (e) => { if (e.key === 'Escape') { setOpen(false); } });
     </script>
+    <nav class="dock" aria-label={lang === 'es' ? 'Secciones de Beyond Capital' : 'Beyond Capital sections'}>
+      <a href={L.home} aria-current="true">Blog</a>
+      <a href={L.services}>Business Consulting</a>
+    </nav>
   </body>
 </html>
 
 <style>
   .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--bg); padding: 10px 14px; z-index: 10; }
   .skip:focus { top: 12px; }
+  /* section dock: blog / consulting */
+  .dock { position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(22, 19, 17, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55); white-space: nowrap; }
+  .dock a { display: flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; font-family: var(--sans); font-size: 14px; font-weight: 600; line-height: 1; color: #d9d0c4; text-decoration: none; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 120ms var(--ease-out); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .dock a[aria-current] { background: var(--bg); color: var(--ink); }
+  .dock a:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .dock a:not([aria-current]):hover { color: #fff; background: rgba(255, 255, 255, 0.08); } }
+  @media (max-width: 360px) { .dock a { padding: 0 16px; font-size: 13.5px; } }
   .top { background: var(--bg); color: var(--ink); position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--ink); transition: box-shadow 200ms var(--ease-out); }
   .top.scrolled { box-shadow: 0 10px 24px -16px rgba(22,19,17,.35); }
   .top-in { display: flex; align-items: center; gap: 20px; min-height: 64px; }
@@ -173,7 +184,7 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
     .nav .nav-cta { margin: 16px 0 0; border-bottom: 0; min-height: 52px; font-size: 16px; }
   }
   .foot { background: var(--navy); color: var(--bg); }
-  .foot-in { display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; padding-top: 44px; padding-bottom: max(32px, env(safe-area-inset-bottom)); align-items: start; }
+  .foot-in { display: grid; grid-template-columns: 1fr auto; gap: 28px 40px; padding-top: 44px; padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); align-items: start; }
   .foot-name { margin: 0; font-size: 26px; font-weight: 500; }
   .foot-name em { font-style: italic; font-weight: 400; color: var(--gold); }
   .foot-tag { margin: 6px 0 0; color: var(--navy-2); }

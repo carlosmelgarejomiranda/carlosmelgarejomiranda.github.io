@@ -13,7 +13,7 @@ const mailto = (subject: string) => `mailto:${SITE.email}?subject=${encodeURICom
 const PH = 'https://images.unsplash.com/photo-';
 const ph = (id: string, w: number) => `${PH}${id}?auto=format&fit=crop&w=${w}&q=70`;
 
-type Service = { n: string; name: string; href: string };
+type Service = { n: string; name: string; problem: string; do: string; inc: string[]; exp?: string; viz?: boolean };
 type Area = { tag: string; title: string; photo?: { id: string; alt: string }; services: Service[] };
 
 const C = es
@@ -26,31 +26,27 @@ const C = es
       kpis: [['7 años', 'de experiencia'], ['+30 M', 'USD en factoring'], ['+20', 'marcas y bancos']],
       brands: 'Marcas y bancos con los que operé',
       servicesTitle: 'Servicios',
-      servicesLead: 'Seis servicios en tres áreas que se potencian entre sí, más Paraguay para inversores. Cada uno se contrata por separado.',
+      servicesLead: 'Seis servicios en tres áreas que se potencian entre sí, más Paraguay para inversores. Tocá cada uno para ver en qué consiste.',
       areas: [
         { tag: 'Área 1', title: 'Finanzas', photo: { id: '1707823942892-3316eeb091a0', alt: 'Fachada de vidrio de un edificio corporativo' }, services: [
-          { n: '01', name: 'Reestructuración de pasivos', href: '#pasivos' },
-          { n: '02', name: 'Factoring internacional', href: '' },
-          { n: '03', name: 'Sistemas de costeo', href: '' },
+          { n: '01', name: 'Reestructuración de pasivos', problem: 'Muchas empresas que venden bien pagan su maquinaria con préstamos de corto plazo y compran a crédito de proveedores sin saber cuánto les cuesta: el recargo escondido en el precio a plazo puede ir del 10 al 30 %, según el caso.', do: 'Ordeno la estructura de deuda: crédito de largo plazo para las inversiones y líneas de corto plazo para el capital de trabajo, con más monto y mejor tasa. La herramienta principal es el fideicomiso de garantía: tus inmuebles, infraestructura edilicia o maquinarias respaldan préstamos de hasta el 70 % de su valor de tasación.', inc: ['Diagnóstico de la deuda y de su costo real', 'Fideicomiso de garantía para crédito de largo plazo', 'Negociación de líneas y tasas con los bancos', 'Política de compras para ver el recargo oculto del crédito de proveedores'], exp: 'Estructuré fideicomisos de garantía para financiar inversiones industriales.', viz: true },
+          { n: '02', name: 'Factoring internacional', problem: 'Vendés al exterior a plazo y tu cliente paga a 60 o 90 días, pero vos tenés que pagar producción, sueldos y proveedores ahora.', do: 'Estructuro el factoring de tus facturas de exportación con empresas internacionales especializadas en trade finance: cobrás por adelantado y tu cliente mantiene su plazo de pago de hasta 90 días.', inc: ['Análisis de tus ventas y clientes en el exterior', 'Presentación a empresas de trade finance y negociación de condiciones', 'Puesta en marcha de la operación y su documentación', 'Seguimiento de cada factura cedida hasta su cobro'], exp: 'Más de USD 30 millones en factoring internacional y confirming, con empresas alemanas, británicas y estadounidenses.' },
+          { n: '03', name: 'Sistemas de costeo', problem: 'Muchas empresas fijan precios sin saber cuánto les cuesta de verdad cada producto, cliente o pedido. El margen se pierde sin que nadie lo vea.', do: 'Diseño un sistema de costeo que muestra el costo real y el margen de cada producto: materia prima, mano de obra, gastos indirectos y costo financiero.', inc: ['Relevamiento de procesos y costos', 'Modelo de costeo por producto, cliente o pedido', 'Margen real y precio mínimo de cada producto', 'Reporte periódico para decidir precios y mezcla de ventas'] },
         ] },
         { tag: 'Área 2', title: 'Comercio internacional', photo: { id: '1590496793907-4d66e2994b4d', alt: 'Buque portacontenedores en un puerto' }, services: [
-          { n: '04', name: 'Logística internacional con costos abiertos', href: '' },
+          { n: '04', name: 'Logística internacional con costos abiertos', problem: 'En una importación o exportación el costo final suma flete, seguro, despacho, puerto, almacenaje y recargos. Si llega todo en un solo precio, no sabés qué estás pagando.', do: 'Coordino tu logística internacional con costos abiertos: ves cada componente por separado, sin recargos escondidos, y comparás alternativas antes de decidir.', inc: ['Cotización detallada por componente', 'Elección de ruta, modalidad e Incoterm', 'Coordinación con transportistas, despachantes y puertos', 'Seguimiento del envío hasta destino'] },
         ] },
         { tag: 'Área 3', title: 'IA aplicada al negocio', services: [
-          { n: '05', name: 'Business Intelligence', href: '' },
+          { n: '05', name: 'Business Intelligence', problem: 'Los números de la empresa están repartidos en planillas y sistemas distintos. Cuando llegan a quien decide, ya están viejos.', do: 'Junto tus datos de ventas, costos, caja y deuda en tableros que se actualizan solos, y uso IA para automatizar análisis y reportes.', inc: ['Mapa de tus fuentes de datos', 'Tableros de ventas, margen, caja y deuda', 'Actualización automática diaria', 'Alertas y reportes automáticos con IA'] },
         ] },
         { tag: 'Además', title: 'Paraguay para inversores', photo: { id: '1649275579015-5092d2ffcf2b', alt: 'Vista aérea de Asunción, Paraguay' }, services: [
-          { n: '06', name: 'Residencia fiscal y banca en Paraguay', href: '' },
+          { n: '06', name: 'Residencia fiscal y banca en Paraguay', problem: 'Paraguay atrae a inversores y emprendedores del exterior por su sistema tributario territorial y sus impuestos bajos, pero la residencia, la inscripción tributaria y la apertura de cuentas son difíciles de recorrer desde afuera.', do: 'Te acompaño en todo el proceso: residencia, inscripción tributaria y apertura de cuentas en bancos locales, con mi experiencia en el sistema bancario nacional.', inc: ['Orientación sobre residencia y requisitos', 'Inscripción tributaria (RUC)', 'Presentación y apertura de cuentas en bancos locales', 'Asesoría para invertir u operar desde Paraguay'] },
         ] },
       ] as Area[],
       chart: 'Margen · actualizado hoy 08:00',
-      ask: 'Consulta',
-      featured: 'Servicio destacado · Finanzas',
-      featuredTitle: 'Reestructuración de pasivos',
+      ask: 'Consulta', askCta: 'Consultar por este servicio', open: 'Ver detalle',
       problemH: 'El problema',
-      problem: 'Muchas empresas que venden bien pagan su maquinaria con préstamos de corto plazo y compran a crédito de proveedores sin saber cuánto les cuesta.',
       doH: 'Qué hago',
-      do: 'Ordeno la estructura de deuda. La herramienta principal es el fideicomiso de garantía: tus inmuebles o maquinarias respaldan préstamos de hasta el 70 % de su valor de tasación.',
       vizH: 'Qué cambia · ejemplo ilustrativo',
       viz: [
         { label: 'Línea sobre el valor de tus bienes', from: '40 %', to: '70 %', fill: 70, mark: 40 },
@@ -59,9 +55,7 @@ const C = es
       ],
       vizNote: 'Cada caso depende de la empresa, sus garantías y el banco.',
       incH: 'Qué incluye',
-      inc: ['Diagnóstico de la deuda y de su costo real', 'Fideicomiso de garantía para crédito de largo plazo', 'Negociación de líneas y tasas con los bancos', 'Política de compras para ver el recargo oculto del crédito de proveedores'],
       expH: 'Experiencia',
-      exp: 'Estructuré fideicomisos de garantía para financiar inversiones industriales.',
       howTitle: 'Cómo trabajo',
       steps: [['Diagnóstico', 'Entiendo tu operación, tus números y el problema a resolver.'], ['Propuesta', 'Una solución concreta, con alcance, plazos y costos.'], ['Implementación', 'La pongo en marcha con tu equipo.'], ['Seguimiento', 'Acompaño los primeros meses, hasta que funcione.']],
       whoTag: 'Quién soy',
@@ -84,31 +78,27 @@ const C = es
       kpis: [['7 years', 'of experience'], ['+30 M', 'USD in factoring'], ['+20', 'brands and banks']],
       brands: 'Brands and banks I have worked with',
       servicesTitle: 'Services',
-      servicesLead: 'Six services in three areas that reinforce each other, plus Paraguay for investors. Each one can be hired on its own.',
+      servicesLead: 'Six services in three areas that reinforce each other, plus Paraguay for investors. Tap each one to see what it involves.',
       areas: [
         { tag: 'Area 1', title: 'Finance', photo: { id: '1707823942892-3316eeb091a0', alt: 'Glass facade of a corporate building' }, services: [
-          { n: '01', name: 'Liability restructuring', href: '#pasivos' },
-          { n: '02', name: 'International factoring', href: '' },
-          { n: '03', name: 'Costing systems', href: '' },
+          { n: '01', name: 'Liability restructuring', problem: 'Many companies that sell well pay for their machinery with short-term loans and buy on supplier credit without knowing what it costs them: the surcharge hidden in the credit price can run from 10% to 30%, depending on the case.', do: 'I reorganize the debt structure: long-term credit for investments and short-term lines for working capital, with larger amounts and better rates. The main tool is a guarantee trust: your real estate, buildings and facilities or machinery back loans of up to 70% of their appraised value.', inc: ['Diagnosis of the debt and its real cost', 'Guarantee trust for long-term credit', 'Negotiation of credit lines and rates with banks', 'A purchasing policy that reveals the hidden cost of supplier credit'], exp: 'I structured guarantee trusts to finance industrial investments.', viz: true },
+          { n: '02', name: 'International factoring', problem: 'You sell abroad on credit and your customer pays in 60 or 90 days, but you have to pay for production, salaries and suppliers now.', do: 'I structure factoring for your export invoices with international companies specialized in trade finance: you get paid upfront and your customer keeps payment terms of up to 90 days.', inc: ['Analysis of your export sales and customers', 'Introduction to trade-finance companies and negotiation of terms', 'Setting up the operation and its documentation', 'Follow-up of every assigned invoice until it is paid'], exp: 'More than USD 30 million in international factoring and confirming, with German, British and US companies.' },
+          { n: '03', name: 'Costing systems', problem: 'Many companies set prices without knowing what each product, customer or order really costs. Margin leaks away without anyone seeing it.', do: 'I design a costing system that shows the real cost and margin of each product: raw materials, labor, overhead and financial cost.', inc: ['Review of processes and costs', 'Costing model by product, customer or order', 'Real margin and minimum price for each product', 'Periodic report to decide prices and sales mix'] },
         ] },
         { tag: 'Area 2', title: 'International trade', photo: { id: '1590496793907-4d66e2994b4d', alt: 'Container ship at a port' }, services: [
-          { n: '04', name: 'International logistics with open-book costs', href: '' },
+          { n: '04', name: 'International logistics with open-book costs', problem: 'In an import or export, the final cost adds up freight, insurance, customs, port, storage and surcharges. If it all comes as a single price, you do not know what you are paying for.', do: 'I coordinate your international logistics with open-book costs: you see every component separately, with no hidden surcharges, and compare alternatives before deciding.', inc: ['Itemized quote for every component', 'Choice of route, mode and Incoterm', 'Coordination with carriers, customs brokers and ports', 'Shipment tracking to destination'] },
         ] },
         { tag: 'Area 3', title: 'Applied AI', services: [
-          { n: '05', name: 'Business Intelligence', href: '' },
+          { n: '05', name: 'Business Intelligence', problem: 'Company figures are spread across spreadsheets and different systems. By the time they reach the decision-maker, they are out of date.', do: 'I bring your sales, cost, cash and debt data together in dashboards that update themselves, and use AI to automate analysis and reporting.', inc: ['Map of your data sources', 'Sales, margin, cash and debt dashboards', 'Automatic daily updates', 'AI-driven alerts and reports'] },
         ] },
         { tag: 'Also', title: 'Paraguay for investors', photo: { id: '1649275579015-5092d2ffcf2b', alt: 'Aerial view of Asunción, Paraguay' }, services: [
-          { n: '06', name: 'Tax residency and banking in Paraguay', href: '' },
+          { n: '06', name: 'Tax residency and banking in Paraguay', problem: 'Paraguay attracts investors and entrepreneurs from abroad with its territorial tax system and low taxes, but residency, tax registration and opening bank accounts are hard to navigate from outside.', do: 'I guide you through the whole process: residency, tax registration and opening accounts with local banks, backed by my experience with the national banking system.', inc: ['Guidance on residency and requirements', 'Tax registration (RUC)', 'Introduction to local banks and account opening', 'Advice on investing or operating from Paraguay'] },
         ] },
       ] as Area[],
       chart: 'Margin · updated today 08:00',
-      ask: 'Inquiry',
-      featured: 'Featured service · Finance',
-      featuredTitle: 'Liability restructuring',
+      ask: 'Inquiry', askCta: 'Ask about this service', open: 'See details',
       problemH: 'The problem',
-      problem: 'Many companies that sell well pay for their machinery with short-term loans and buy on supplier credit without knowing what it costs them.',
       doH: 'What I do',
-      do: 'I reorganize the debt structure. The main tool is a guarantee trust: your real estate or machinery backs loans of up to 70% of its appraised value.',
       vizH: 'What changes · illustrative example',
       viz: [
         { label: 'Credit line on the value of your assets', from: '40%', to: '70%', fill: 70, mark: 40 },
@@ -117,9 +107,7 @@ const C = es
       ],
       vizNote: 'Every case depends on the company, its collateral and the bank.',
       incH: 'What is included',
-      inc: ['Diagnosis of the debt and its real cost', 'Guarantee trust for long-term credit', 'Negotiation of credit lines and rates with banks', 'A purchasing policy that reveals the hidden cost of supplier credit'],
       expH: 'Experience',
-      exp: 'I structured guarantee trusts to finance industrial investments.',
       howTitle: 'How I work',
       steps: [['Diagnosis', 'I learn your operation, your numbers and the problem to solve.'], ['Proposal', 'A concrete solution, with scope, timing and costs.'], ['Implementation', 'I put it in place with your team.'], ['Follow-up', 'I stay with you for the first months, until it works.']],
       whoTag: 'About me',
@@ -133,6 +121,8 @@ const C = es
       nav: [['Analysis', t.en.archive], ['Services', t.en.services], ['Contact', '#contacto']],
       credits: 'Photos from Unsplash: Declan Sun, Timelab and Alan Martinez.',
     };
+
+const ids: Record<string, string> = { '01': 'pasivos', '02': 'factoring', '03': 'costeo', '04': 'logistica', '05': 'bi', '06': 'paraguay' };
 
 const logos = [
   ['lacoste.svg', 'Lacoste', 20], ['inditex.svg', 'Inditex', 18], ['hering.svg', 'Hering', 30], ['good-american.svg', 'Good American', 13],
@@ -233,7 +223,30 @@ const logos = [
                   <h3 class="c">{a.title}</h3>
                   <ul>
                     {a.services.map((s) => (
-                      <li><a href={s.href || mailto(`${C.ask}: ${s.name}`)}><em class="c">{s.n}</em><span>{s.name}</span><i aria-hidden="true">→</i></a></li>
+                      <li>
+                        <details class="sv" id={ids[s.n]}>
+                          <summary><em class="c">{s.n}</em><span>{s.name}</span><i aria-hidden="true"></i></summary>
+                          <div class="sd">
+                            <div class="blk"><h4>{C.problemH}</h4><p>{s.problem}</p></div>
+                            <div class="blk"><h4>{C.doH}</h4><p>{s.do}</p></div>
+                            {s.viz && (
+                              <figure class="viz">
+                                <figcaption>{C.vizH}</figcaption>
+                                {C.viz.map((v) => (
+                                  <div class="vr">
+                                    <div class="l"><span>{v.label}</span><b><s>{v.from}</s>{v.to}</b></div>
+                                    <div class="bar"><i style={`--w:${v.fill}%`}></i><u style={`left:${v.mark}%`}></u></div>
+                                  </div>
+                                ))}
+                                <p class="vn">{C.vizNote}</p>
+                              </figure>
+                            )}
+                            <div class="blk"><h4>{C.incH}</h4><ul class="inc">{s.inc.map((x) => <li>{x}</li>)}</ul></div>
+                            {s.exp && <div class="proof"><p class="tagl">{C.expH}</p><p class="pt">{s.exp}</p></div>}
+                            <a class="ask" href={mailto(`${C.ask}: ${s.name}`)}>{C.askCta}<span aria-hidden="true">→</span></a>
+                          </div>
+                        </details>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -243,30 +256,6 @@ const logos = [
         </div>
       </section>
 
-      <section class="sec det" id="pasivos">
-        <div class="in det-grid">
-          <div>
-            <p class="tagl">{C.featured}</p>
-            <h2 class="c">{C.featuredTitle}</h2>
-            <div class="blk"><h3>{C.problemH}</h3><p>{C.problem}</p></div>
-            <div class="blk"><h3>{C.doH}</h3><p>{C.do}</p></div>
-            <div class="blk"><h3>{C.incH}</h3><ul class="inc">{C.inc.map((x) => <li>{x}</li>)}</ul></div>
-          </div>
-          <div>
-            <figure class="viz">
-              <figcaption>{C.vizH}</figcaption>
-              {C.viz.map((v) => (
-                <div class="vr">
-                  <div class="l"><span>{v.label}</span><b><s>{v.from}</s>{v.to}</b></div>
-                  <div class="bar"><i style={`--w:${v.fill}%`}></i><u style={`left:${v.mark}%`}></u></div>
-                </div>
-              ))}
-              <p class="vn">{C.vizNote}</p>
-            </figure>
-            <div class="proof"><p class="tagl">{C.expH}</p><p class="pt">{C.exp}</p></div>
-          </div>
-        </div>
-      </section>
 
       <section class="sec how">
         <div class="in">
@@ -303,6 +292,11 @@ const logos = [
       </section>
     </main>
 
+    <nav class="dock" aria-label={es ? 'Secciones de Beyond Capital' : 'Beyond Capital sections'}>
+      <a href={L.home}>Blog</a>
+      <a href={L.services} aria-current="true">Business Consulting</a>
+    </nav>
+
     <script>
       const btn = document.querySelector<HTMLButtonElement>('[data-menu]');
       const menu = document.getElementById('menu');
@@ -314,6 +308,12 @@ const logos = [
       }
       const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io?.unobserve(e.target); } }), { threshold: 0.3 }) : null;
       document.querySelectorAll('.viz, .ai').forEach((el) => (io ? io.observe(el) : el.classList.add('on')));
+      const openHash = () => {
+        const d = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+        if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView({ block: 'start' }); }
+      };
+      openHash();
+      window.addEventListener('hashchange', openHash);
     </script>
 
     <style is:global>
@@ -333,8 +333,15 @@ const logos = [
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
     <style>
+      /* section dock: blog / consulting */
+      .dock { position: fixed; z-index: 30; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(23, 28, 36, .88); border: 1px solid #2f3742; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 34px -12px rgba(0,0,0,.6); white-space: nowrap; }
+      .dock a { display: flex; align-items: center; height: 46px; padding: 0 22px; border-radius: 999px; font: 600 14px/1 Archivo, sans-serif; color: #c3c8cf; transition: background-color .16s, color .16s, transform .12s var(--ease); user-select: none; -webkit-user-select: none; }
+      .dock a[aria-current] { background: var(--ol); color: var(--k); }
+      .dock a:active { transform: scale(.97); }
+      @media (max-width: 360px) { .dock a { padding: 0 16px; font-size: 13.5px; } }
+
       /* header */
-      .top { position: absolute; z-index: 10; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; gap: 16px; padding: env(safe-area-inset-top, 0) max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); color: #eef0f2; }
+      .top { position: absolute; z-index: 10; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); color: #eef0f2; }
       .wm { margin-right: auto; display: inline-flex; flex-direction: column; align-items: center; white-space: nowrap; font-size: 22px; line-height: 1; }
       .wm-name span { color: var(--ol); }
       .wm small { display: block; margin-top: 5px; padding-left: .2em; font-family: Archivo, sans-serif; font-size: 12px; line-height: 1; font-weight: 700; font-stretch: 75%; letter-spacing: .2em; color: #c3c8cf; }
@@ -403,34 +410,42 @@ const logos = [
       .n { font: 600 12px Archivo, sans-serif; letter-spacing: .14em; color: var(--ol); text-transform: uppercase; }
       .area h3 { margin-top: 6px; font-size: 28px; line-height: .92; white-space: nowrap; }
       .area ul { margin-top: 10px; }
-      .area li a { display: flex; align-items: baseline; gap: 12px; padding: 12px 0; border-top: 1px solid var(--ln); font-weight: 500; transition: color .15s; }
-      .area li a:active { color: var(--ol); }
-      .area li em { flex: none; min-width: 22px; font-style: normal; font-size: 17px; color: var(--ol); }
-      .area li span { flex: 1; }
-      .area li i { font-style: normal; color: var(--ol); transition: transform .2s var(--ease); }
-
-      /* featured */
-      .det h2 { margin-top: 8px; font-size: 28px; }
-      .blk { margin-top: 22px; }
-      .blk h3 { font: 800 13px Archivo, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-      .blk p { margin-top: 6px; color: #2d2a26; }
-      .inc { margin-top: 8px; border-top: 1px solid #cfc8bb; }
-      .inc li { position: relative; padding: 11px 0 11px 26px; border-bottom: 1px solid #cfc8bb; font-size: 15px; font-weight: 500; line-height: 1.4; }
-      .inc li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 12px; height: 2px; background: var(--o); }
-      .viz { margin-top: 24px; background: var(--k); color: #eef0f2; border-radius: 14px; padding: 20px 18px 16px; }
-      .viz figcaption { font: 700 12px Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--d2); }
-      .vr { margin-top: 18px; }
-      .vr .l { display: flex; justify-content: space-between; align-items: end; gap: 12px; font-size: 14px; font-weight: 600; color: #c9ced5; }
-      .vr .l b { flex: none; font-size: 30px; font-stretch: 62%; color: #fff; letter-spacing: -.01em; line-height: 1; }
-      .vr .l s { margin-right: 6px; font-size: 20px; color: #6b7380; }
-      .bar { position: relative; height: 10px; margin-top: 8px; background: #252b35; border-radius: 5px; overflow: hidden; }
-      .bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ol); border-radius: 5px; transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); }
+      .areas { align-items: start; }
+      .sv summary { display: flex; align-items: baseline; gap: 12px; padding: 14px 0; border-top: 1px solid var(--ln); font-weight: 500; list-style: none; cursor: pointer; transition: color .15s; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+      .sv summary::-webkit-details-marker { display: none; }
+      .sv summary:active { color: var(--ol); }
+      .sv summary em { flex: none; min-width: 22px; font-style: normal; font-size: 17px; color: var(--ol); }
+      .sv summary span { flex: 1; }
+      .sv summary i { position: relative; flex: none; align-self: center; width: 14px; height: 14px; }
+      .sv summary i::before, .sv summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--ol); transition: transform .25s var(--ease); }
+      .sv summary i::after { transform: rotate(90deg); }
+      .sv[open] summary { color: #fff; }
+      .sv[open] summary i::after { transform: rotate(0deg); }
+      .sd { padding: 2px 0 20px 34px; animation: sd .3s var(--ease); }
+      @keyframes sd { from { opacity: 0; transform: translateY(-6px); } }
+      .blk + .blk, .viz + .blk, .blk + .viz { margin-top: 18px; }
+      .blk h4 { font: 700 11.5px Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ol); }
+      .blk p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: #c6cbd2; }
+      .inc { margin-top: 8px; border-top: 1px solid var(--ln); }
+      .inc li { position: relative; padding: 10px 0 10px 22px; border-bottom: 1px solid var(--ln); font-size: 14.5px; font-weight: 500; line-height: 1.4; color: #dfe3e8; }
+      .inc li::before { content: ''; position: absolute; left: 0; top: 18px; width: 10px; height: 2px; background: var(--ol); }
+      .viz { background: #0b0f14; color: #eef0f2; border-radius: 12px; padding: 16px 14px 14px; }
+      .viz figcaption { font: 700 11px Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--d2); }
+      .vr { margin-top: 16px; }
+      .vr .l { display: flex; justify-content: space-between; align-items: end; gap: 12px; font-size: 13px; font-weight: 600; color: #c9ced5; }
+      .vr .l b { flex: none; font-size: 26px; font-stretch: 62%; color: #fff; letter-spacing: -.01em; line-height: 1; }
+      .vr .l s { margin-right: 6px; font-size: 17px; color: #6b7380; }
+      .bar { position: relative; height: 8px; margin-top: 7px; background: #252b35; border-radius: 4px; overflow: hidden; }
+      .bar i { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ol); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform 1s var(--ease); }
       .viz.on .bar i { transform: scaleX(1); }
       .vr:nth-of-type(2) .bar i { transition-delay: .1s; } .vr:nth-of-type(3) .bar i { transition-delay: .2s; }
       .bar u { position: absolute; top: -2px; bottom: -2px; width: 2px; background: #fff; }
-      .vn { margin-top: 16px; font-size: 11.5px; font-weight: 500; color: #7d8490; }
-      .proof { margin-top: 20px; padding: 18px; border: 1px solid var(--k); border-radius: 14px; }
-      .proof .pt { margin-top: 6px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+      .vn { margin-top: 14px; font-size: 11px; font-weight: 500; color: #7d8490; }
+      .proof { margin-top: 18px; padding: 14px 16px; border: 1px solid #3a4250; border-radius: 12px; }
+      .proof .tagl { color: var(--ol); }
+      .proof .pt { margin-top: 6px; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: #eef0f2; }
+      .ask { margin-top: 18px; height: 50px; display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; background: var(--ol); color: var(--k); font-family: Archivo, sans-serif; font-size: 13.5px; font-weight: 800; font-stretch: 85%; letter-spacing: .05em; text-transform: uppercase; transition: transform .12s var(--ease), background-color .2s; user-select: none; -webkit-user-select: none; }
+      .ask:active { transform: scale(.97); }
 
       /* how */
       .how { background: var(--st2); }
@@ -455,7 +470,7 @@ const logos = [
       .chips li { padding: 8px 12px; border: 1px solid #333b47; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: #dfe3e8; }
 
       /* close */
-      .close { background: var(--k); color: #eef0f2; border-top: 1px solid #222934; padding: 52px 20px calc(36px + env(safe-area-inset-bottom, 0px)); }
+      .close { background: var(--k); color: #eef0f2; border-top: 1px solid #222934; padding: 52px 20px calc(96px + env(safe-area-inset-bottom, 0px)); }
       .close h2 { font-size: 52px; }
       .close h2 em { font-style: normal; color: var(--ol); }
       .close .lead { color: #b9bfc7; }
@@ -469,10 +484,11 @@ const logos = [
         .b1:hover { background: #c4cea9; }
         .b2:hover, .cl a:hover { border-color: #8a929d; }
         .cl a:first-child:hover { background: #c4cea9; }
-        .area li a:hover { color: var(--ol); }
-        .area li a:hover i { transform: translateX(4px); }
+        .sv summary:hover { color: var(--ol); }
+        .ask:hover { background: #c4cea9; }
         .menu a:hover { background: #222934; }
         .lg a:hover { color: #fff; }
+        .dock a:not([aria-current]):hover { color: #fff; background: rgba(255,255,255,.07); }
       }
 
       @media (min-width: 760px) {
@@ -480,9 +496,8 @@ const logos = [
         .areas { grid-template-columns: 1fr 1fr; }
         .im, .ai { height: 200px; }
         .g4 { grid-template-columns: repeat(4, 1fr); }
-        .close { padding: 80px 40px 40px; }
+        .close { padding: 80px 40px 104px; }
         h2 { font-size: 60px; }
-        .det h2 { font-size: 44px; }
       }
       @media (min-width: 960px) {
         .top { padding: 0 max(40px, calc((100vw - 1120px) / 2)); height: 80px; }
@@ -494,8 +509,6 @@ const logos = [
         h1 { font-size: 76px; }
         .sub { font-size: 20px; }
         .acts { grid-template-columns: auto auto; justify-content: start; }
-        .det-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-        .det-grid .viz { margin-top: 0; }
         .who-in { display: grid; grid-template-columns: 1fr 1fr; max-width: 1200px; margin: 0 auto; align-items: end; }
         .wp { height: 640px; }
         .wb { padding: 80px 40px; }
