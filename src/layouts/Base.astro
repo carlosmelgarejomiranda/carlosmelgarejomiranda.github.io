@@ -55,6 +55,7 @@ const ogImage = image.startsWith('http') ? image : new URL(image, Astro.site).to
         </a>
         <nav class="nav" id="site-nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <a href={L.archive} aria-current={path.startsWith(L.archive) ? 'page' : undefined}>{L.nav.archive}</a>
+          <a href={L.services} aria-current={path.startsWith(L.services) ? 'page' : undefined}>{L.nav.services}</a>
           <a href={`${L.home}#temas`}>{L.nav.topics}</a>
           <a href={`${L.home}#contacto`}>{L.nav.contact}</a>
           <a class="nav-cta" href="#suscribirse"><Icon name="mail" />{lang === 'es' ? 'Suscribirme' : 'Subscribe'}</a>

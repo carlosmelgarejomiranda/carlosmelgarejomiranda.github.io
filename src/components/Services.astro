@@ -1,0 +1,485 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Subscribe from './Subscribe.astro';
+import ServiceDiagram from './ServiceDiagram.astro';
+import { SITE, img, type Lang } from '../site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const subject = encodeURIComponent(es ? 'Consulta de consultoría' : 'Advisory inquiry');
+const mail = `mailto:${SITE.email}?subject=${subject}`;
+
+type Service = { id: string; name: [string, string]; lead: string; body: string; items: string[]; proof?: string };
+type Group = { id: string; title: [string, string]; services: Service[] };
+type Photo = { src: string; alt: string; author: string; page: string };
+
+const PH = 'https://images.unsplash.com/photo-';
+const photos: Record<string, Photo> = {
+  fin: { src: `${PH}1707823942892-3316eeb091a0`, alt: es ? 'Fachada de vidrio de un edificio corporativo' : 'Glass facade of a corporate building', author: 'Declan Sun', page: 'https://unsplash.com/photos/8UDnSkjGqGU' },
+  data: { src: `${PH}1610891015188-5369212db097`, alt: es ? 'Planta industrial con maquinaria y tuberías' : 'Industrial plant with machinery and piping', author: 'Lalit Kumar', page: 'https://unsplash.com/photos/HpPmiduLDC0' },
+  port: { src: `${PH}1590496793907-4d66e2994b4d`, alt: es ? 'Buque portacontenedores en un puerto al atardecer' : 'Container ship at a port at dusk', author: 'Timelab', page: 'https://unsplash.com/photos/yx20mpDyr2I' },
+  asu: { src: `${PH}1649275579015-5092d2ffcf2b`, alt: es ? 'Vista aérea de Asunción, Paraguay' : 'Aerial view of Asunción, Paraguay', author: 'Alan Martinez', page: 'https://unsplash.com/photos/S0LqHCU-GIM' },
+};
+const groupPhoto = [photos.fin, photos.data, photos.port, photos.asu];
+
+const C = es
+  ? {
+      title: 'Servicios de consultoría',
+      description: 'Reestructuración de pasivos con fideicomisos de garantía, factoring internacional, costeo industrial, reportes en tiempo real, logística con costos abiertos y residencia en Paraguay para inversores.',
+      h1: ['Financiamiento, costos y logística, ', 'resueltos por quien ya los operó.'] as [string, string],
+      stand: 'Consultoría para empresas que necesitan más crédito, costos que reflejen la realidad y números que se puedan leer en tiempo real. Trabajo con soluciones que ya armé y operé en la industria y el comercio internacional, y uso IA aplicada al negocio para automatizar lo que hoy se hace a mano.',
+      cta: 'Contame tu caso',
+      ctaAlt: 'Escribime por LinkedIn',
+      indexLabel: 'Servicios en esta página',
+      includes: 'Qué incluye',
+      track: 'Experiencia',
+      groups: [
+        {
+          id: 'financiamiento',
+          title: ['Financiamiento ', 'para crecer'],
+          services: [
+            {
+              id: 'pasivos',
+              name: ['Reestructuración ', 'de pasivos'],
+              lead: 'Más línea de crédito, mejor tasa y cada deuda en su plazo: largo plazo para tus inversiones, corto plazo para tu capital de trabajo.',
+              body: 'Muchas empresas que venden bien pagan su maquinaria con préstamos de corto plazo y compran a crédito de proveedores sin saber cuánto les cuesta. Ordeno esa estructura. La herramienta principal es el fideicomiso de garantía: tus inmuebles o maquinarias respaldan préstamos de hasta el 70 % de su valor de tasación, a plazos y tasas que la empresa puede sostener.',
+              items: [
+                'Diagnóstico de la estructura de deuda y de su costo real',
+                'Fideicomiso de garantía para crédito de largo plazo, de hasta el 70 % del valor de tasación',
+                'Negociación de líneas y tasas con los bancos',
+                'Política de compras: pedir también el precio al contado para ver el recargo oculto del crédito de proveedores, que puede superar el 100 % anual',
+              ],
+              proof: 'Experiencia estructurando fideicomisos para la industria, en la maquiladora textil más grande del país.',
+            },
+            {
+              id: 'factoring',
+              name: ['Factoring ', 'internacional'],
+              lead: 'Cobrá tus ventas al contado, ofrecé hasta 90 días de plazo a tus clientes y dejá de financiarlos con tu propia caja.',
+              body: 'Estructuro líneas de factoring internacional con empresas internacionales especializadas en trade finance, y programas de confirming para que tus proveedores cobren antes con el respaldo de un comprador sólido. Tengo experiencia operando con empresas alemanas, británicas y estadounidenses.',
+              items: [
+                'Análisis de la cartera de clientes y de los plazos de cobro',
+                'Selección de la empresa internacional de factoring, con comparación de costos',
+                'Armado del legajo y negociación de tasas, aforos y límites por deudor',
+                'Puesta en marcha: cesión de facturas, aviso a los compradores y conciliación',
+                'Programas de confirming para proveedores, junto con el comprador',
+              ],
+              proof: 'Más de USD 30 millones financiados con factoring en tres años, y un programa de confirming diseñado junto a una marca internacional para sus proveedores en América.',
+            },
+          ],
+        },
+        {
+          id: 'gestion',
+          title: ['Costos, datos ', 'y operaciones'],
+          services: [
+            {
+              id: 'costeo',
+              name: ['Sistemas ', 'de costeo'],
+              lead: 'Sabé cuánto te cuesta de verdad cada producto, cada orden y cada cliente, y poné precios con margen real.',
+              body: 'Diseño y optimizo sistemas de costeo, especialmente para industrias con procesos de alta complejidad: muchos productos, varias etapas de producción, mano de obra intensiva y costos indirectos difíciles de asignar.',
+              items: [
+                'Revisión del método actual y de dónde se pierde margen',
+                'Diseño del modelo de costos por producto, orden y cliente',
+                'Implementación en el sistema y en los reportes de gestión',
+                'Uso de los costos para precios, cotizaciones y decisiones de producción',
+              ],
+              proof: 'Rediseñé el método y el sistema de costeo de la maquiladora textil más grande del país.',
+            },
+            {
+              id: 'reportes',
+              name: ['Reportes y tableros ', 'en tiempo real'],
+              lead: 'Mirá cómo está tu empresa hoy, no a fin de mes: ventas, márgenes, caja y operación en un solo lugar.',
+              body: 'Armo y automatizo los reportes operativos y económicos de tu empresa: consolido la información de tus sistemas y planillas, y la presento de la forma más clara para tomar decisiones. Con IA aplicada al negocio, lo que hoy se arma a mano pasa a actualizarse solo.',
+              items: [
+                'Definición de los indicadores que de verdad mueven tu negocio',
+                'Consolidación de datos de tu sistema de gestión, bancos y planillas',
+                'Tableros operativos y económicos que se actualizan solos',
+                'Alertas y reportes automáticos para la dirección',
+              ],
+            },
+            {
+              id: 'logistica',
+              name: ['Optimización ', 'logística'],
+              lead: 'Distribuí más con menos kilómetros, menos vehículos y menos horas.',
+              body: 'Desarrollo sistemas avanzados para optimizar la distribución de productos: rutas, carga de vehículos, ventanas de entrega y uso de la flota, con datos reales de tu operación.',
+              items: [
+                'Análisis de la operación actual de distribución y de sus costos',
+                'Optimización de rutas y de la asignación de pedidos a vehículos',
+                'Planificación de carga y de ventanas de entrega',
+                'Indicadores de costo por entrega y por cliente',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'comercio',
+          title: ['Comercio ', 'exterior'],
+          services: [
+            {
+              id: 'clear-costing',
+              name: ['Logística internacional ', 'con costos abiertos'],
+              lead: 'Pagá el costo real de tu flete internacional más un fee pactado. Sin costos ocultos y sin cotizar con cinco agencias cada vez.',
+              body: 'Es un modelo de freight forwarding con costos abiertos (clear costing): la operación logística se hace a costo real, visible para tu empresa, y el servicio se cobra con un porcentaje pactado sobre ese costo. Así la agencia y tu empresa tienen el mismo interés: trabajar juntas para encontrar las rutas y las tarifas más eficientes.',
+              items: [
+                'Costos de flete, puerto y despacho abiertos, con sus comprobantes',
+                'Fee porcentual pactado sobre el costo real',
+                'Búsqueda conjunta de las rutas y los transportistas más eficientes',
+                'Posibilidad de líneas de crédito para pagar los servicios',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'paraguay',
+          title: ['Paraguay ', 'para inversores'],
+          services: [
+            {
+              id: 'residencia',
+              name: ['Residencia, cédula ', 'y cuentas en Paraguay'],
+              lead: 'Instalate en Paraguay con todo en regla: residencia, documento de identidad, residencia fiscal y cuentas bancarias.',
+              body: 'Acompaño a inversores, empresarios y extranjeros que quieren radicarse en Paraguay o hacer negocios desde acá, en cada paso del proceso y frente a cada institución.',
+              items: [
+                'Trámite de residencia ante Migraciones',
+                'Cédula de identidad paraguaya',
+                'Residencia fiscal en Paraguay',
+                'Apertura de cuentas bancarias paraguayas',
+              ],
+            },
+          ],
+        },
+      ] as Group[],
+      stepsTitle: ['Cómo ', 'trabajo'] as [string, string],
+      steps: [
+        ['Diagnóstico', 'Entiendo tu operación, tus números y el problema que querés resolver.'],
+        ['Propuesta', 'Te presento una solución concreta, con su alcance, plazos y costos.'],
+        ['Implementación', 'La pongo en marcha con tu equipo: estructuras, sistemas y negociaciones.'],
+        ['Seguimiento', 'Acompaño los primeros meses, hasta que la solución funcione sola.'],
+      ],
+      closeTitle: ['¿Qué necesita resolver ', 'tu empresa?'] as [string, string],
+      closeText: 'Contame en qué situación está y qué querés lograr. Te respondo personalmente.',
+      email: 'Escribirme',
+    }
+  : {
+      title: 'Advisory services',
+      description: 'Liability restructuring with guarantee trusts, international factoring, industrial costing, real-time reporting, open-book freight forwarding and Paraguayan residency for investors.',
+      h1: ['Financing, costing and logistics, ', 'handled by someone who has run them.'] as [string, string],
+      stand: 'Advisory for companies that need more credit, costs that reflect reality and numbers they can read in real time. I work with solutions I have already built and run in manufacturing and international trade, and I use AI applied to business to automate what is still done by hand.',
+      cta: 'Tell me about your case',
+      ctaAlt: 'Message me on LinkedIn',
+      indexLabel: 'Services on this page',
+      includes: 'What it includes',
+      track: 'Track record',
+      groups: [
+        {
+          id: 'financing',
+          title: ['Financing ', 'to grow'],
+          services: [
+            {
+              id: 'liabilities',
+              name: ['Liability ', 'restructuring'],
+              lead: 'Bigger credit lines, better rates and every debt on the right term: long term for your investments, short term for your working capital.',
+              body: 'Many companies that sell well pay for their machinery with short-term loans and buy on supplier credit without knowing what it costs them. I put that structure in order. The main tool is the guarantee trust: your real estate or machinery backs loans of up to 70% of its appraised value, on terms and rates the company can sustain.',
+              items: [
+                'Assessment of the debt structure and its real cost',
+                'Guarantee trust for long-term credit of up to 70% of appraised value',
+                'Negotiation of credit lines and rates with banks',
+                'Purchasing policy: also asking for the cash price to reveal the hidden surcharge of supplier credit, which can exceed 100% a year',
+              ],
+              proof: 'Experience structuring trusts for industry, at the largest textile maquila in Paraguay.',
+            },
+            {
+              id: 'factoring',
+              name: ['International ', 'factoring'],
+              lead: 'Get paid on your sales up front, offer your customers terms of up to 90 days and stop financing them with your own cash.',
+              body: 'I structure international factoring lines with international companies specialized in trade finance, and confirming (supplier finance) programs so your suppliers get paid sooner backed by a strong buyer. I have operated with German, British and American companies.',
+              items: [
+                'Analysis of your customer portfolio and collection terms',
+                'Selection of the international factoring company, with a cost comparison',
+                'Credit file preparation and negotiation of rates, advance rates and debtor limits',
+                'Go-live: invoice assignment, buyer notification and reconciliation',
+                'Confirming programs for suppliers, set up with the buyer',
+              ],
+              proof: 'More than USD 30 million financed through factoring in three years, and a confirming program designed with an international brand for its suppliers across the Americas.',
+            },
+          ],
+        },
+        {
+          id: 'management',
+          title: ['Costs, data ', 'and operations'],
+          services: [
+            {
+              id: 'costing',
+              name: ['Costing ', 'systems'],
+              lead: 'Know what each product, order and customer really costs you, and price with real margin.',
+              body: 'I design and optimize costing systems, especially for manufacturers with highly complex processes: many products, several production stages, labor-intensive work and overheads that are hard to allocate.',
+              items: [
+                'Review of the current method and where margin is being lost',
+                'Cost model by product, order and customer',
+                'Implementation in your systems and management reports',
+                'Using costs for pricing, quotes and production decisions',
+              ],
+              proof: 'I redesigned the costing method and system of the largest textile maquila in Paraguay.',
+            },
+            {
+              id: 'reporting',
+              name: ['Real-time ', 'reporting and dashboards'],
+              lead: 'See how your company is doing today, not at month-end: sales, margins, cash and operations in one place.',
+              body: 'I build and automate your operating and financial reporting: I consolidate the data from your systems and spreadsheets and present it in the clearest way to make decisions. With AI applied to business, what is assembled by hand today updates itself.',
+              items: [
+                'The indicators that actually drive your business',
+                'Data consolidated from your ERP, banks and spreadsheets',
+                'Operating and financial dashboards that update themselves',
+                'Automatic alerts and reports for management',
+              ],
+            },
+            {
+              id: 'logistics',
+              name: ['Logistics ', 'optimization'],
+              lead: 'Deliver more with fewer kilometers, fewer vehicles and fewer hours.',
+              body: 'I develop advanced systems to optimize product distribution: routes, vehicle loading, delivery windows and fleet use, built on real data from your operation.',
+              items: [
+                'Analysis of your current distribution and its costs',
+                'Route optimization and order-to-vehicle assignment',
+                'Load and delivery-window planning',
+                'Cost per delivery and per customer',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'trade',
+          title: ['International ', 'trade'],
+          services: [
+            {
+              id: 'clear-costing',
+              name: ['Open-book ', 'freight forwarding'],
+              lead: 'Pay the real cost of your international freight plus an agreed fee. No hidden costs, and no quoting five agencies every time.',
+              body: 'An open-book (clear costing) freight forwarding model: logistics is run at real cost, visible to your company, and the service is charged as an agreed percentage of that cost. The forwarder and your company share the same goal: working together to find the most efficient routes and rates.',
+              items: [
+                'Freight, port and customs costs open, with their invoices',
+                'An agreed percentage fee on real cost',
+                'Joint search for the most efficient routes and carriers',
+                'Credit lines available to pay for the services',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'paraguay',
+          title: ['Paraguay ', 'for investors'],
+          services: [
+            {
+              id: 'residency',
+              name: ['Residency, ID ', 'and bank accounts in Paraguay'],
+              lead: 'Settle in Paraguay with everything in order: residency, national ID, tax residency and bank accounts.',
+              body: 'I guide investors, entrepreneurs and foreigners who want to move to Paraguay or do business from here, through every step and every institution involved.',
+              items: [
+                'Residency application with the Migration office',
+                'Paraguayan national ID card (cédula)',
+                'Tax residency in Paraguay',
+                'Opening Paraguayan bank accounts',
+              ],
+            },
+          ],
+        },
+      ] as Group[],
+      stepsTitle: ['How I ', 'work'] as [string, string],
+      steps: [
+        ['Assessment', 'I learn your operation, your numbers and the problem you want to solve.'],
+        ['Proposal', 'I present a concrete solution, with its scope, timeline and cost.'],
+        ['Implementation', 'I put it in place with your team: structures, systems and negotiations.'],
+        ['Follow-up', 'I stay with you for the first months, until the solution runs on its own.'],
+      ],
+      closeTitle: ['What does your company ', 'need to solve?'] as [string, string],
+      closeText: 'Tell me where things stand and what you want to achieve. I reply personally.',
+      email: 'Email me',
+    };
+const altHref = es ? '/en/services/' : '/servicios/';
+---
+<Base lang={lang} title={C.title} description={C.description} altHref={altHref}>
+  <section class="wrap hero" aria-labelledby="svc-title">
+    <h1 id="svc-title" class="display">{C.h1[0]}<em>{C.h1[1]}</em></h1>
+    <div class="hero-side">
+      <p class="stand">{C.stand}</p>
+      <div class="hero-actions">
+        <a class="btn big" href={mail}><Icon name="mail" />{C.cta}</a>
+        <a class="go" href={SITE.linkedin} rel="me noopener">{C.ctaAlt}<Icon name="arrow" /></a>
+      </div>
+    </div>
+    <nav class="svc-index" aria-label={C.indexLabel}>
+      {C.groups.map((g) => (
+        <div>
+          <a class="label" href={`#${g.id}`}>{g.title[0]}{g.title[1]}</a>
+          <ul>{g.services.map((s) => <li><a href={`#${s.id}`}>{s.name[0]}{s.name[1]}</a></li>)}</ul>
+        </div>
+      ))}
+    </nav>
+  </section>
+
+  {C.groups.map((g, gi) => (
+    <section id={g.id} class:list={['group', { alt: gi % 2 === 1 }]} aria-labelledby={`${g.id}-title`}>
+      <header class="ghead">
+        <img src={img(groupPhoto[gi].src, 1600)} srcset={`${img(groupPhoto[gi].src, 800)} 800w, ${img(groupPhoto[gi].src, 1600)} 1600w, ${img(groupPhoto[gi].src, 2400)} 2400w`} sizes="100vw" alt={groupPhoto[gi].alt} width="1600" height="700" loading="lazy" decoding="async" />
+        <div class="wrap ghead-in">
+          <h2 id={`${g.id}-title`} class="display">{g.title[0]}<em>{g.title[1]}</em></h2>
+          <ul>{g.services.map((s) => <li><a href={`#${s.id}`}>{s.name[0]}{s.name[1]}</a></li>)}</ul>
+        </div>
+        <p class="credit">{es ? 'Foto' : 'Photo'}: <a href={groupPhoto[gi].page} rel="noopener" target="_blank">{groupPhoto[gi].author}</a>, Unsplash</p>
+      </header>
+      {g.services.map((s, si) => (
+        <article id={s.id} class:list={['wrap', 'svc', { flip: si % 2 === 1 }]} aria-labelledby={`${s.id}-title`}>
+          <div class="svc-head">
+            <h3 id={`${s.id}-title`} class="display">{s.name[0]}<em>{s.name[1]}</em></h3>
+            <p class="svc-lead display">{s.lead}</p>
+            <ServiceDiagram kind={s.id} lang={lang} />
+          </div>
+          <div class="svc-body">
+            <p class="svc-text">{s.body}</p>
+            <h4 class="label">{C.includes}</h4>
+            <ul class="incl">
+              {s.items.map((it) => <li>{it}</li>)}
+            </ul>
+            {s.proof && (
+              <div class="proof">
+                <h4 class="label">{C.track}</h4>
+                <p class="display">{s.proof}</p>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </section>
+  ))}
+
+  <section class="wrap steps" aria-labelledby="steps-title">
+    <div class="sec-head"><h2 id="steps-title" class="display">{C.stepsTitle[0]}<em>{C.stepsTitle[1]}</em></h2></div>
+    <ol>
+      {C.steps.map(([name, text], i) => (
+        <li>
+          <span class="step-n display" aria-hidden="true">{i + 1}</span>
+          <h3 class="display">{name}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="wrap close-in">
+      <h2 id="close-title" class="display">{C.closeTitle[0]}<em>{C.closeTitle[1]}</em></h2>
+      <div>
+        <p>{C.closeText}</p>
+        <div class="close-actions">
+          <a class="btn light big" href={mail}><Icon name="mail" />{C.email}</a>
+          <a class="btn linkedin big" href={SITE.linkedin} rel="me noopener"><Icon name="linkedin" />LinkedIn</a>
+        </div>
+        <p class="close-mail"><a href={mail}>{SITE.email}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Subscribe lang={lang} id="sub-services" />
+</Base>
+
+<script>
+  const dgs = document.querySelectorAll<HTMLElement>('[data-dg]');
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.35 });
+    dgs.forEach((d) => {
+      if (d.getBoundingClientRect().top < innerHeight * 0.9) return;
+      d.classList.add('pre');
+      io.observe(d);
+    });
+  }
+</script>
+
+<style>
+  /* Hero: one large display statement, the pitch and the ask beside it */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding-top: clamp(40px, 6vw, 88px); padding-bottom: clamp(40px, 5vw, 72px); }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: .96; letter-spacing: -0.03em; max-width: 13ch; }
+  .hero h1 em, .svc h3 em, .sec-head h2 em, .close h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .stand { margin: 0; font-family: var(--serif); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.55; color: var(--ink-2); max-width: 52ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+
+  /* Index of services under the hero */
+  .svc-index { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(16px, 2.4vw, 32px); margin-top: clamp(12px, 2vw, 24px); padding-top: 18px; border-top: 1px solid var(--ink); box-shadow: 0 -4px 0 -3px var(--ink); }
+  .svc-index ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+  .svc-index li a { display: block; padding: 5px 0; font-family: var(--display); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.25; text-decoration: none; transition: color 160ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .svc-index li a:hover { color: var(--accent); } }
+
+  /* Groups and services */
+  .group { padding-bottom: clamp(8px, 2vw, 24px); }
+  .group.alt { background: var(--bg-2); }
+  .group.alt .proof { background: var(--bg); }
+  .group.alt :global(.dg) { background: var(--bg); }
+  .ghead { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(320px, 38vw, 540px); display: grid; align-items: end; color: #fbf6ee; }
+  .ghead img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+  .ghead::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(16,14,12,0) 25%, rgba(16,14,12,.35) 55%, rgba(16,14,12,.86) 100%); }
+  .ghead-in { width: 100%; padding-top: 80px; padding-bottom: clamp(30px, 4vw, 56px); }
+  .ghead h2 { font-size: clamp(44px, 6.4vw, 96px); line-height: .94; letter-spacing: -0.03em; color: #fbf6ee; max-width: 14ch; }
+  .ghead h2 em { font-style: italic; font-weight: 400; color: var(--gold); }
+  .ghead ul { list-style: none; margin: 22px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(251,246,238,.45); display: flex; flex-wrap: wrap; gap: 6px 28px; }
+  .ghead li a { color: #fbf6ee; text-decoration: none; font-weight: 600; font-size: 15.5px; display: inline-flex; padding: 6px 0; border-bottom: 1px solid transparent; transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .ghead li a:hover { color: var(--gold); border-color: var(--gold); } }
+  .ghead .credit { position: absolute; right: var(--gutter); bottom: 8px; margin: 0; font-size: 11.5px; color: rgba(251,246,238,.7); }
+  .ghead .credit a { color: inherit; }
+  @media (max-width: 860px) { .ghead::after { background: linear-gradient(180deg, rgba(16,14,12,.2) 0%, rgba(16,14,12,.6) 40%, rgba(16,14,12,.9) 100%); } }
+  .group > .ghead + .svc { border-top: 0; }
+  .group .sec-head { margin-bottom: 0; }
+
+  /* Each service: a full-width editorial spread */
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 80px); padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(40px, 5vw, 72px); border-top: 1px solid var(--rule); }
+  .svc-head { align-self: start; }
+  .svc.flip .svc-head { order: 2; }
+  .svc h3 { font-size: clamp(38px, 4.6vw, 66px); line-height: .98; letter-spacing: -0.03em; }
+  .svc-lead { margin: 20px 0 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.25; font-weight: 500; letter-spacing: -0.012em; max-width: 24ch; }
+  .svc-text { margin: 0 0 28px; font-family: var(--serif); font-size: 17.5px; line-height: 1.62; max-width: 62ch; }
+  .svc-body h4.label { display: block; margin: 0 0 6px; }
+  .incl { list-style: none; margin: 0 0 32px; padding: 0; border-top: 1px solid var(--ink); }
+  .incl li { position: relative; padding: 13px 0 13px 30px; border-bottom: 1px solid var(--rule); font-size: 16px; line-height: 1.45; }
+  .incl li::before { content: ''; position: absolute; left: 2px; top: 22px; width: 14px; height: 1.5px; background: var(--accent); }
+  .proof { background: var(--bg-2); padding: 22px clamp(20px, 2.4vw, 30px) 24px; }
+  .proof p { margin: 8px 0 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.3; font-style: italic; font-weight: 400; }
+
+  /* Process: four steps in order */
+  .steps { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(48px, 6vw, 88px); }
+  .sec-head { border-top: 1px solid var(--ink); box-shadow: 0 -4px 0 -3px var(--ink); padding-top: 18px; margin-bottom: clamp(26px, 3.5vw, 40px); }
+  .sec-head h2 { font-size: clamp(34px, 4.4vw, 60px); line-height: .95; letter-spacing: -0.03em; }
+  .steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+  .steps ol > li { padding: 22px clamp(16px, 2vw, 28px) 8px 0; }
+  .steps ol > li + li { padding-left: clamp(16px, 2vw, 28px); border-left: 1px solid var(--rule); }
+  .step-n { display: block; font-size: clamp(44px, 4.4vw, 64px); line-height: .8; font-style: italic; font-weight: 400; color: var(--accent); }
+  .steps ol h3 { margin: 18px 0 8px; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.015em; }
+  .steps ol p { margin: 0; font-family: var(--serif); font-size: 16.5px; line-height: 1.55; color: var(--ink-2); }
+
+  /* Closing ask on the dark ground used by the author block */
+  .close { background: var(--navy); color: var(--bg); }
+  .close-in { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+  .close h2 { font-size: clamp(36px, 4.6vw, 64px); line-height: .98; letter-spacing: -0.03em; max-width: 16ch; }
+  .close h2 em { color: var(--gold); }
+  .close p { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.55; color: #d8cfc3; max-width: 44ch; }
+  .close-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .close-mail { margin-top: 18px !important; }
+  .close-mail a { color: var(--bg); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+  @media (max-width: 960px) {
+    .steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps ol > li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .steps ol > li:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 860px) {
+    .hero, .svc, .close-in { grid-template-columns: 1fr; }
+    .svc-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .svc.flip .svc-head { order: 0; }
+    }
+  @media (max-width: 560px) {
+    .svc-index { grid-template-columns: 1fr; }
+    .steps ol { grid-template-columns: 1fr; }
+    .steps ol > li, .steps ol > li + li { padding-left: 0; border-left: 0; }
+    .steps ol > li + li { border-top: 1px solid var(--rule); }
+    .hero-actions .btn { width: 100%; }
+  }
+</style>

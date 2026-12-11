@@ -1,0 +1,248 @@
+---
+// One explanatory diagram per service. Geometry only, no invented figures; labels follow the page language.
+import type { Lang } from '../site';
+interface Props { kind: string; lang: Lang }
+const { kind, lang } = Astro.props;
+const es = lang === 'es';
+const T = (a: string, b: string) => (es ? a : b);
+const arr = `arr-${kind}`;
+const arrA = `arra-${kind}`;
+const k = ({ pasivos: 'fideicomisos', liabilities: 'fideicomisos', trusts: 'fideicomisos', costing: 'costeo', reporting: 'reportes', logistics: 'logistica', residency: 'residencia' } as Record<string, string>)[kind] ?? kind;
+---
+<figure class="dg" data-dg>
+  {k === 'fideicomisos' && (
+    <svg viewBox="0 0 400 290" role="img" aria-label={T('Tu empresa aporta inmuebles o maquinarias a un fideicomiso de garantía administrado por un fiduciario; el fideicomiso garantiza al banco y el banco presta hasta el 70 % del valor de tasación.', 'Your company places real estate or machinery in a guarantee trust run by a trustee; the trust secures the bank, which lends up to 70% of the appraised value.')}>
+      <defs>
+        <marker id={arr} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk" /></marker>
+        <marker id={arrA} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mka" /></marker>
+      </defs>
+      <path class="ac draw" pathLength="1" d="M352 100V22H134" marker-end={`url(#${arrA})`} />
+      <text class="ta fade" x="240" y="14" text-anchor="middle">{T('Préstamo', 'Loan')}</text>
+      <rect class="box strong-box" x="1" y="2" width="128" height="42" />
+      <path class="ico" d="M12 35V23l6 4v-4l6 4v-4l6 4v8z" />
+      <text class="tx" x="40" y="28">{T('Tu empresa', 'Company')}</text>
+      <path class="ln" d="M61 46V84" marker-end={`url(#${arr})`} />
+      <text class="ts" x="70" y="70">{T('aporta', 'contributes')}</text>
+      <rect class="box" x="1" y="92" width="120" height="36" />
+      <path class="ico" d="M12 118V107l8-6 8 6v11zM18 118v-6h4v6" />
+      <text class="ts strong" x="38" y="115">{T('Inmuebles', 'Real estate')}</text>
+      <rect class="box" x="1" y="148" width="120" height="36" />
+      <circle class="ico" cx="20" cy="166" r="5.5" /><path class="ico" d="M20 157v2.5M20 172.5v2.5M11 166h2.5M26.5 166h2.5M13.6 159.6l1.8 1.8M24.6 170.6l1.8 1.8M26.4 159.6l-1.8 1.8M15.4 170.6l-1.8 1.8" />
+      <text class="ts strong" x="38" y="171">{T('Maquinarias', 'Machinery')}</text>
+      <path class="ln draw" pathLength="1" d="M122 110C130 110 128 138 134 138" />
+      <path class="ln draw" pathLength="1" d="M122 166C130 166 128 138 134 138" />
+      <rect class="frame" x="134" y="76" width="132" height="124" />
+      <rect class="trust" x="138" y="80" width="124" height="116" />
+      <path class="ico-l" d="M193 102v-5a7 7 0 0 1 14 0v5" /><rect class="ico-l" x="189" y="102" width="22" height="15" /><path class="ico-l" d="M200 107v4" />
+      <text class="tw big" x="200" y="141" text-anchor="middle">{T('Fideicomiso', 'Guarantee')}</text>
+      <text class="tw big" x="200" y="158" text-anchor="middle">{T('de garantía', 'trust')}</text>
+      <path d="M156 170H244" class="div-l" />
+      <text class="tl" x="200" y="186" text-anchor="middle">{T('con un fiduciario', 'run by a trustee')}</text>
+      <path class="ln draw" pathLength="1" d="M268 138H300" marker-end={`url(#${arr})`} />
+      <rect class="box strong-box" x="304" y="102" width="96" height="72" />
+      <path class="ico" d="M336 126l16-9 16 9zM339 130v14M347 130v14M357 130v14M365 130v14M335 147h34" />
+      <text class="tx" x="352" y="166" text-anchor="middle">{T('Banco', 'Bank')}</text>
+      <text class="ts" x="0" y="224">{T('Valor de tasación de los bienes', 'Appraised value of the assets')}</text>
+      <rect class="bar-bg" x="1" y="232" width="398" height="30" />
+      <rect class="bar-ac grow" x="1" y="232" width="279" height="30" />
+      <text class="tw fade" x="12" y="252">{T('Préstamo de hasta el 70 %', 'Loan of up to 70%')}</text>
+      <text class="ts" x="391" y="252" text-anchor="end">100 %</text>
+      <path class="ln" d="M280 262V272" />
+      <text class="ts" x="280" y="286" text-anchor="middle">70 %</text>
+    </svg>
+  )}
+
+  {k === 'factoring' && (
+    <svg viewBox="0 0 400 304" role="img" aria-label={T('Uno: tu empresa vende y factura al comprador en el exterior con plazo de hasta 90 días. Dos: la empresa internacional de factoring te paga hoy. Tres: al vencimiento, el comprador le paga a la empresa de factoring.', 'One: your company sells and invoices the buyer abroad on terms of up to 90 days. Two: the international factoring company pays you today. Three: at maturity, the buyer pays the factoring company.')}>
+      <defs>
+        <marker id={arr} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk" /></marker>
+        <marker id={arrA} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mka" /></marker>
+      </defs>
+      <rect class="frame" x="92" y="0" width="216" height="66" />
+      <rect class="trust" x="96" y="4" width="208" height="58" />
+      <circle class="ico-l" cx="117" cy="33" r="10" /><ellipse class="ico-l" cx="117" cy="33" rx="4.5" ry="10" /><path class="ico-l" d="M107 33h20" />
+      <text class="tw" x="214" y="29" text-anchor="middle">{T('Empresa internacional', 'International')}</text>
+      <text class="tw" x="214" y="46" text-anchor="middle">{T('de factoring', 'factoring company')}</text>
+      <rect class="box strong-box" x="1" y="156" width="120" height="52" />
+      <text class="tx" x="61" y="179" text-anchor="middle">{T('Tu empresa', 'Your company')}</text>
+      <text class="ts" x="61" y="197" text-anchor="middle">{T('vende', 'sells')}</text>
+      <rect class="box strong-box" x="279" y="156" width="120" height="52" />
+      <text class="tx" x="339" y="179" text-anchor="middle">{T('Comprador', 'Buyer')}</text>
+      <text class="ts" x="339" y="197" text-anchor="middle">{T('en el exterior', 'abroad')}</text>
+      <path class="ln draw" pathLength="1" d="M123 182H275" marker-end={`url(#${arr})`} />
+      <circle class="nb" cx="146" cy="166" r="9" /><text class="tn" x="146" y="170" text-anchor="middle">1</text>
+      <text class="ts strong fade" x="160" y="170">{T('vendés y facturás', 'you sell and invoice')}</text>
+      <text class="ts fade" x="200" y="200" text-anchor="middle">{T('plazo de hasta 90 días', 'terms of up to 90 days')}</text>
+      <path class="ac draw" pathLength="1" d="M146 66L76 152" marker-end={`url(#${arrA})`} />
+      <circle class="nb-a" cx="111" cy="109" r="9" /><text class="tn" x="111" y="113" text-anchor="middle">2</text>
+      <text class="ta fade" x="96" y="105" text-anchor="end">{T('te paga', 'pays you')}</text>
+      <text class="ta fade" x="96" y="121" text-anchor="end">{T('hoy', 'today')}</text>
+      <path class="ln draw" pathLength="1" d="M326 154L256 68" marker-end={`url(#${arr})`} />
+      <circle class="nb" cx="291" cy="111" r="9" /><text class="tn" x="291" y="115" text-anchor="middle">3</text>
+      <text class="ts fade" x="306" y="107">{T('le paga al', 'pays it at')}</text>
+      <text class="ts fade" x="306" y="123">{T('vencimiento', 'maturity')}</text>
+      <path class="grid" d="M0 228H400" />
+      <text class="ts strong" x="0" y="256">{T('Sin factoring', 'Without')}</text>
+      <path class="wait" d="M112 252H380" />
+      <circle class="dot" cx="388" cy="252" r="6" />
+      <text class="ts" x="250" y="270" text-anchor="middle">{T('cobrás en hasta 90 días', 'you collect in up to 90 days')}</text>
+      <text class="ts strong" x="0" y="296">{T('Con factoring', 'With factoring')}</text>
+      <circle class="dot-a" cx="118" cy="292" r="8" />
+      <text class="ta fade" x="134" y="297">{T('cobrás hoy', 'you get paid today')}</text>
+    </svg>
+  )}
+
+  {k === 'costeo' && (
+    <svg viewBox="0 0 400 170" role="img" aria-label={T('El precio de venta se compone de materia prima, mano de obra, costos indirectos y margen.', 'The selling price is made of materials, labor, overheads and margin.')}>
+      <text class="ts" x="0" y="20">{T('Precio de venta de un producto', 'Selling price of one product')}</text>
+      <g class="grow">
+        <rect class="seg1" x="0" y="30" width="130" height="44" />
+        <rect class="seg2" x="130" y="30" width="100" height="44" />
+        <rect class="seg3" x="230" y="30" width="80" height="44" />
+        <rect class="bar-ac" x="310" y="30" width="90" height="44" />
+      </g>
+      <text class="tw fade" x="10" y="57">{T('Materia prima', 'Materials')}</text>
+      <text class="tw fade" x="140" y="57">{T('Mano de obra', 'Labor')}</text>
+      <text class="tw fade" x="240" y="57">{T('Indirectos', 'Overheads')}</text>
+      <text class="tw fade" x="320" y="57">{T('Margen', 'Margin')}</text>
+      <path class="ln draw" pathLength="1" d="M1 88V98H308V88" />
+      <path class="ac draw" pathLength="1" d="M312 88V98H399V88" />
+      <text class="tx fade" x="154" y="120" text-anchor="middle">{T('Costo real, por producto y orden', 'Real cost, by product and order')}</text>
+      <text class="ta fade" x="355" y="120" text-anchor="middle">{T('Margen real', 'Real margin')}</text>
+      <text class="ts" x="0" y="160">{T('Cada costo se asigna según lo que de verdad consume el producto.', 'Each cost is assigned by what the product actually uses.')}</text>
+    </svg>
+  )}
+
+  {k === 'reportes' && (
+    <svg viewBox="0 0 400 226" role="img" aria-label={T('Los datos del sistema de gestión, los bancos y las planillas se consolidan en un tablero con ventas, margen y caja que se actualiza solo.', 'Data from the ERP, banks and spreadsheets is consolidated into a dashboard with sales, margin and cash that updates itself.')}>
+      <rect class="box" x="1" y="22" width="122" height="36" /><text class="ts strong" x="62" y="45" text-anchor="middle">{T('Sistema de gestión', 'ERP')}</text>
+      <rect class="box" x="1" y="82" width="122" height="36" /><text class="ts strong" x="62" y="105" text-anchor="middle">{T('Bancos', 'Banks')}</text>
+      <rect class="box" x="1" y="142" width="122" height="36" /><text class="ts strong" x="62" y="165" text-anchor="middle">{T('Planillas', 'Spreadsheets')}</text>
+      <path class="ln draw" pathLength="1" d="M124 40C160 40 160 100 196 100" />
+      <path class="ln draw" pathLength="1" d="M124 100H196" />
+      <path class="ln draw" pathLength="1" d="M124 160C160 160 160 100 196 100" />
+      <rect class="panel" x="198" y="8" width="201" height="184" />
+      <text class="ts" x="212" y="34">{T('Ventas', 'Sales')}</text>
+      <text class="ts" x="274" y="34">{T('Margen', 'Margin')}</text>
+      <text class="ts" x="336" y="34">{T('Caja', 'Cash')}</text>
+      <rect class="kpi grow" x="212" y="42" width="44" height="6" />
+      <rect class="kpi grow" x="274" y="42" width="30" height="6" />
+      <rect class="kpi grow" x="336" y="42" width="38" height="6" />
+      <path class="grid" d="M212 90H386M212 125H386M212 160H386" />
+      <path class="ac draw" pathLength="1" d="M212 158L240 150L266 154L292 132L318 136L344 112L370 104L386 92" />
+      <text class="ts" x="298" y="216" text-anchor="middle">{T('se actualiza solo', 'updates itself')}</text>
+    </svg>
+  )}
+
+  {k === 'logistica' && (
+    <svg viewBox="0 0 400 250" role="img" aria-label={T('Una ruta desordenada entre puntos de entrega, comparada con una ruta optimizada que recorre los mismos puntos con menos distancia.', 'A disorganized route between delivery stops, compared with an optimized route that covers the same stops with less distance.')}>
+      <path class="wait fadeout" d="M40 200L340 40L90 60L250 170L170 40L360 150L150 130L260 70L40 200" />
+      <path class="ac draw" pathLength="1" d="M40 200L150 130L90 60L170 40L260 70L340 40L360 150L250 170L40 200" />
+      <circle class="dot" cx="90" cy="60" r="5" /><circle class="dot" cx="170" cy="40" r="5" /><circle class="dot" cx="260" cy="70" r="5" />
+      <circle class="dot" cx="340" cy="40" r="5" /><circle class="dot" cx="360" cy="150" r="5" /><circle class="dot" cx="250" cy="170" r="5" /><circle class="dot" cx="150" cy="130" r="5" />
+      <rect class="depot" x="31" y="191" width="18" height="18" />
+      <text class="ts" x="58" y="222">{T('depósito', 'depot')}</text>
+      <path class="wait" d="M0 244H26" /><text class="ts" x="34" y="248">{T('Antes', 'Before')}</text>
+      <path class="ac" d="M110 244H136" /><text class="ta" x="144" y="248">{T('Ruta optimizada', 'Optimized route')}</text>
+    </svg>
+  )}
+
+  {k === 'clear-costing' && (
+    <svg viewBox="0 0 400 262" role="img" aria-label={T('Una cotización cerrada muestra solo un precio final con margen oculto; con costos abiertos ves flete, puerto y despacho, más un fee pactado.', 'A closed quote shows only a final price with a hidden margin; open-book shows freight, port and customs, plus an agreed fee.')}>
+      <text class="tx" x="100" y="18" text-anchor="middle">{T('Cotización cerrada', 'Closed quote')}</text>
+      <rect class="hidden-m" x="40" y="36" width="120" height="58" />
+      <text class="ts" x="100" y="70" text-anchor="middle">{T('margen oculto', 'hidden margin')}</text>
+      <rect class="seg1" x="40" y="94" width="120" height="126" />
+      <text class="tw" x="100" y="161" text-anchor="middle">{T('Precio final', 'Final price')}</text>
+      <text class="tx" x="300" y="18" text-anchor="middle">{T('Costos abiertos', 'Open book')}</text>
+      <g class="grow-up">
+        <rect class="bar-ac" x="240" y="62" width="120" height="26" />
+        <rect class="seg3" x="240" y="88" width="120" height="30" />
+        <rect class="seg2" x="240" y="118" width="120" height="40" />
+        <rect class="seg1" x="240" y="158" width="120" height="62" />
+      </g>
+      <text class="tw fade" x="300" y="80" text-anchor="middle">{T('Fee pactado %', 'Agreed fee %')}</text>
+      <text class="tw fade" x="300" y="108" text-anchor="middle">{T('Despacho', 'Customs')}</text>
+      <text class="tw fade" x="300" y="143" text-anchor="middle">{T('Puerto', 'Port')}</text>
+      <text class="tw fade" x="300" y="194" text-anchor="middle">{T('Flete', 'Freight')}</text>
+      <path class="axis" d="M10 221H390" />
+      <text class="ts" x="100" y="244" text-anchor="middle">{T('no sabés qué pagás', "you can't see what you pay")}</text>
+      <text class="ta" x="300" y="244" text-anchor="middle">{T('costo real + fee', 'real cost + fee')}</text>
+    </svg>
+  )}
+
+  {k === 'residencia' && (
+    <svg viewBox="0 0 400 140" role="img" aria-label={T('Cuatro pasos: residencia ante Migraciones, cédula de identidad, residencia fiscal y cuenta bancaria.', 'Four steps: residency with Migration, national ID, tax residency and bank account.')}>
+      <path class="ac draw" pathLength="1" d="M50 40H350" />
+      {[50, 150, 250, 350].map((x, i) => (
+        <g>
+          <circle class="node" cx={x} cy="40" r="17" />
+          <text class="tx" x={x} y="45" text-anchor="middle">{i + 1}</text>
+        </g>
+      ))}
+      <text class="tx" x="50" y="88" text-anchor="middle">{T('Residencia', 'Residency')}</text>
+      <text class="ts" x="50" y="106" text-anchor="middle">{T('Migraciones', 'Migration')}</text>
+      <text class="tx" x="150" y="88" text-anchor="middle">{T('Cédula', 'National ID')}</text>
+      <text class="ts" x="150" y="106" text-anchor="middle">{T('de identidad', 'cédula')}</text>
+      <text class="tx" x="250" y="88" text-anchor="middle">{T('Residencia', 'Tax')}</text>
+      <text class="ts" x="250" y="106" text-anchor="middle">{T('fiscal', 'residency')}</text>
+      <text class="tx" x="350" y="88" text-anchor="middle">{T('Cuenta', 'Bank')}</text>
+      <text class="ts" x="350" y="106" text-anchor="middle">{T('bancaria', 'account')}</text>
+    </svg>
+  )}
+</figure>
+
+<style>
+  .dg { margin: clamp(24px, 3vw, 36px) 0 0; padding: clamp(18px, 2vw, 26px); background: var(--bg); border: 1px solid var(--ink); max-width: 460px; }
+  .dg svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .dg-unused { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule); font: 600 11.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  .tx { font: 650 14px var(--sans); fill: var(--ink); }
+  .ts { font: 500 12.5px var(--sans); fill: var(--ink-2); }
+  .ts.strong { font-weight: 650; fill: var(--ink); }
+  .ta { font: 700 13.5px var(--sans); fill: var(--accent); }
+  .tw { font: 650 12.5px var(--sans); fill: #fbf6ee; }
+  .box { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+  .panel { fill: var(--bg-2); stroke: var(--ink); stroke-width: 1.5; }
+  .node { fill: var(--bg); stroke: var(--accent); stroke-width: 2.5; }
+  .ln { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .ac { fill: none; stroke: var(--accent); stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+  .axis { fill: none; stroke: var(--ink-2); stroke-width: 1.25; }
+  .grid { fill: none; stroke: var(--rule); stroke-width: 1; }
+  .wait { fill: none; stroke: #a89c8c; stroke-width: 1.75; stroke-dasharray: 5 6; }
+  .mk { fill: var(--ink); }
+  .mka { fill: var(--accent); }
+  .dot { fill: var(--ink); }
+  .dot-a, .depot { fill: var(--accent); }
+  .bar-bg { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .bar-ac { fill: var(--accent); }
+  .kpi { fill: var(--accent); }
+  .seg1 { fill: var(--ink); }
+  .seg2 { fill: #564b43; }
+  .seg3 { fill: #8a7d6f; }
+  .fadeout { opacity: .45; }
+  .strong-box { stroke-width: 2; }
+  .trust { fill: var(--ink); }
+  .frame { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .nb { fill: var(--ink); }
+  .nb-a { fill: var(--accent); }
+  .tn { font: 700 11px var(--sans); fill: #fbf6ee; }
+  .tw.big { font-size: 14.5px; }
+  .tl { font: 500 11.5px var(--sans); fill: #cfc4b4; }
+  .div-l { stroke: rgba(243,238,229,.35); stroke-width: 1; }
+  .ico { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  .ico-l { fill: none; stroke: var(--gold); stroke-width: 1.75; }
+  .hidden-m { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+
+  @media (max-width: 560px) { .dg { padding: 12px 10px; margin-left: calc(-1 * var(--gutter) + 8px); margin-right: calc(-1 * var(--gutter) + 8px); max-width: none; } }
+
+  /* One authored moment: lines draw, bars grow and labels settle when the diagram scrolls into view. */
+  .dg.pre :global(.draw) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--ease-out) 150ms; }
+  .dg.pre :global(.fade) { opacity: 0; transition: opacity 500ms var(--ease-out) 700ms; }
+  .dg.pre :global(.fadeout) { opacity: 1; transition: opacity 700ms var(--ease-out) 900ms; }
+  .dg.pre :global(.grow) { transform: scaleX(0); transform-box: fill-box; transform-origin: left; transition: transform 1000ms var(--ease-out) 150ms; }
+  .dg.pre :global(.grow-up) { transform: scaleY(0); transform-box: fill-box; transform-origin: bottom; transition: transform 1000ms var(--ease-out) 150ms; }
+  .dg.pre.in :global(.draw) { stroke-dashoffset: 0; }
+  .dg.pre.in :global(.fade) { opacity: 1; }
+  .dg.pre.in :global(.fadeout) { opacity: .45; }
+  .dg.pre.in :global(.grow), .dg.pre.in :global(.grow-up) { transform: none; }
+</style>
