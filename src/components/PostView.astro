@@ -81,6 +81,9 @@ const image = post.data.image;
 </Base>
 
 <style>
+  .prose :global(.clip-v) { margin: 40px auto; width: min(100%, 380px); }
+  .prose :global(.clip-v video) { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #f0e9dc; }
+  .prose :global(.clip-v figcaption) { margin-top: 10px; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
   .head { max-width: calc(720px + 2 * var(--gutter)); padding-top: clamp(28px, 4.5vw, 60px); }
   .kick { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--ink); box-shadow: 0 -4px 0 -3px var(--ink); padding-top: 12px; }
   .kick .micro { color: var(--ink-2); }
